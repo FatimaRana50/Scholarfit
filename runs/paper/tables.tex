@@ -1,0 +1,32 @@
+% Challenge set (78 pairs)
+\begin{tabular}{llcccccc}
+\toprule
+System & Model & Acc. & Macro-F1 & FER & FNER & Over-abst. & Cov./Risk \\
+\midrule
+B1 end-to-end LLM & Flash-Lite & 0.705 $\pm$ 0.031 & 0.707 $\pm$ 0.030 & 0.051 $\pm$ 0.036 & 0.000 $\pm$ 0.000 & 0.167 $\pm$ 0.033 & 0.61 / 0.35 \\
+B1 end-to-end LLM & gpt-oss-20b & 0.590 $\pm$ 0.018 & 0.582 $\pm$ 0.022 & 0.000 $\pm$ 0.000 & 0.147 $\pm$ 0.019 & 0.316 $\pm$ 0.021 & 0.54 / 0.47 \\
+S1 LLM per criterion & Flash-Lite & 0.598 $\pm$ 0.022 & 0.582 $\pm$ 0.021 & 0.000 $\pm$ 0.000 & 0.293 $\pm$ 0.019 & 0.211 $\pm$ 0.043 & 0.59 / 0.51 \\
+S1 LLM per criterion & gpt-oss-20b & 0.611 $\pm$ 0.006 & 0.570 $\pm$ 0.007 & 0.000 $\pm$ 0.000 & 0.320 $\pm$ 0.000 & 0.298 $\pm$ 0.012 & 0.48 / 0.50 \\
+S2 neuro-symbolic & Flash-Lite & 0.590 $\pm$ 0.000 & 0.583 $\pm$ 0.000 & 0.077 $\pm$ 0.000 & 0.160 $\pm$ 0.000 & 0.237 $\pm$ 0.000 & 0.60 / 0.49 \\
+S2 neuro-symbolic & gpt-oss-20b & 0.487 $\pm$ 0.010 & 0.404 $\pm$ 0.007 & 0.000 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & 0.763 $\pm$ 0.000 & 0.26 / 0.55 \\
+S2 on gold criteria & Flash-Lite & 0.722 $\pm$ 0.006 & 0.715 $\pm$ 0.005 & 0.000 $\pm$ 0.000 & 0.120 $\pm$ 0.000 & 0.105 $\pm$ 0.000 & 0.62 / 0.36 \\
+S2 on gold criteria & gpt-oss-20b & 0.718 $\pm$ 0.000 & 0.707 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & 0.120 $\pm$ 0.000 & 0.132 $\pm$ 0.000 & 0.60 / 0.36 \\
+\bottomrule
+\end{tabular}
+
+% Original test split (109 pairs)
+\begin{tabular}{llcccccc}
+\toprule
+System & Model & Acc. & Macro-F1 & FER & FNER & Over-abst. & Cov./Risk \\
+\midrule
+B1 end-to-end LLM & Flash-Lite & 0.676 $\pm$ 0.017 & 0.643 $\pm$ 0.026 & 0.046 $\pm$ 0.013 & 0.000 $\pm$ 0.000 & 0.163 $\pm$ 0.029 & 0.61 / 0.41 \\
+B1 end-to-end LLM & gpt-oss-20b & 0.581 $\pm$ 0.024 & 0.511 $\pm$ 0.036 & 0.019 $\pm$ 0.013 & 0.462 $\pm$ 0.063 & 0.184 $\pm$ 0.017 & 0.64 / 0.52 \\
+S1 LLM per criterion & Flash-Lite & 0.532 $\pm$ 0.013 & 0.565 $\pm$ 0.012 & 0.000 $\pm$ 0.000 & 0.077 $\pm$ 0.000 & 0.082 $\pm$ 0.000 & 0.83 / 0.52 \\
+S1 LLM per criterion & gpt-oss-20b & 0.486 $\pm$ 0.007 & 0.371 $\pm$ 0.007 & 0.000 $\pm$ 0.000 & 0.692 $\pm$ 0.000 & 0.061 $\pm$ 0.000 & 0.83 / 0.59 \\
+S2 neuro-symbolic & Flash-Lite & 0.606 $\pm$ 0.000 & 0.566 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & 0.077 $\pm$ 0.000 & 0.388 $\pm$ 0.000 & 0.49 / 0.45 \\
+S2 neuro-symbolic & gpt-oss-20b & 0.566 $\pm$ 0.004 & 0.432 $\pm$ 0.002 & 0.000 $\pm$ 0.000 & 0.385 $\pm$ 0.000 & 0.469 $\pm$ 0.000 & 0.42 / 0.54 \\
+S2 on gold criteria (28 pairs) & Flash-Lite & 0.524 $\pm$ 0.017 & 0.467 $\pm$ 0.012 & 0.000 $\pm$ 0.000 & 0.667 $\pm$ 0.000 & 0.083 $\pm$ 0.000 & 0.69 / 0.64 \\
+S2 on gold criteria (28 pairs) & gpt-oss-20b & 0.536 $\pm$ 0.000 & 0.475 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & 0.667 $\pm$ 0.000 & 0.083 $\pm$ 0.000 & 0.68 / 0.63 \\
+\bottomrule
+\end{tabular}
+
