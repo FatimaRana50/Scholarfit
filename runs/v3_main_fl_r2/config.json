@@ -1,0 +1,28 @@
+{
+ "name": "v3_main_fl_r2",
+ "systems": [
+  "B1",
+  "S1",
+  "S2"
+ ],
+ "models": [
+  "gemini-flash-lite"
+ ],
+ "runs": 1,
+ "run_start": 2,
+ "split": "test",
+ "limit": null,
+ "context": "retrieved",
+ "temperature": 0.0,
+ "oracle": true,
+ "today": null,
+ "no_cache": false,
+ "stop_on_quota": 5,
+ "pairs": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\labels\\pairs.csv",
+ "programmes": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\programmes\\programmes.jsonl",
+ "profiles": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\profiles\\synthetic",
+ "gold_criteria": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\labels\\criteria_gold.jsonl",
+ "git_commit": "ce1b06a",
+ "started": "Mon Nov 30 19:30:31 2026",
+ "n_pairs": 109
+}

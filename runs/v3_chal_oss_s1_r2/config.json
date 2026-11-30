@@ -1,0 +1,26 @@
+{
+ "name": "v3_chal_oss_s1_r2",
+ "systems": [
+  "S1"
+ ],
+ "models": [
+  "gpt-oss-20b"
+ ],
+ "runs": 1,
+ "run_start": 2,
+ "split": "test",
+ "limit": null,
+ "context": "retrieved",
+ "temperature": 0.0,
+ "oracle": false,
+ "today": null,
+ "no_cache": false,
+ "stop_on_quota": 5,
+ "pairs": "data/labels/challenge_pairs.csv",
+ "programmes": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\programmes\\programmes.jsonl",
+ "profiles": "data/profiles/challenge",
+ "gold_criteria": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\labels\\criteria_gold.jsonl",
+ "git_commit": "ce1b06a",
+ "started": "Mon Nov 30 18:40:17 2026",
+ "n_pairs": 78
+}

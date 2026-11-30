@@ -1,0 +1,202 @@
+{
+ "merged_from": [
+  "v2_chal",
+  "v3_chal_fl_r1",
+  "v3_chal_fl_r2",
+  "v3_chal_oss_r1",
+  "v3_chal_oss_r2",
+  "v3_chal_oss_s1_r1",
+  "v3_chal_oss_s1_r2"
+ ],
+ "configs": {
+  "v2_chal": {
+   "name": "v2_chal",
+   "systems": [
+    "S1",
+    "S2"
+   ],
+   "models": [
+    "gemini-flash-lite",
+    "gpt-oss-20b"
+   ],
+   "runs": 1,
+   "split": "test",
+   "limit": null,
+   "context": "retrieved",
+   "temperature": 0.0,
+   "oracle": false,
+   "today": null,
+   "no_cache": false,
+   "stop_on_quota": 5,
+   "pairs": "data/labels/challenge_pairs.csv",
+   "programmes": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\programmes\\programmes.jsonl",
+   "profiles": "data/profiles/challenge",
+   "gold_criteria": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\labels\\criteria_gold.jsonl",
+   "git_commit": "a957afa",
+   "started": "Fri Nov 27 00:37:54 2026",
+   "n_pairs": 78
+  },
+  "v3_chal_fl_r1": {
+   "name": "v3_chal_fl_r1",
+   "systems": [
+    "B1",
+    "S1",
+    "S2"
+   ],
+   "models": [
+    "gemini-flash-lite"
+   ],
+   "runs": 1,
+   "run_start": 1,
+   "split": "test",
+   "limit": null,
+   "context": "retrieved",
+   "temperature": 0.0,
+   "oracle": true,
+   "today": null,
+   "no_cache": false,
+   "stop_on_quota": 5,
+   "pairs": "data/labels/challenge_pairs.csv",
+   "programmes": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\programmes\\programmes.jsonl",
+   "profiles": "data/profiles/challenge",
+   "gold_criteria": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\labels\\criteria_gold.jsonl",
+   "git_commit": "ce1b06a",
+   "started": "Mon Nov 30 15:32:38 2026",
+   "n_pairs": 78
+  },
+  "v3_chal_fl_r2": {
+   "name": "v3_chal_fl_r2",
+   "systems": [
+    "B1",
+    "S1",
+    "S2"
+   ],
+   "models": [
+    "gemini-flash-lite"
+   ],
+   "runs": 1,
+   "run_start": 2,
+   "split": "test",
+   "limit": null,
+   "context": "retrieved",
+   "temperature": 0.0,
+   "oracle": true,
+   "today": null,
+   "no_cache": false,
+   "stop_on_quota": 5,
+   "pairs": "data/labels/challenge_pairs.csv",
+   "programmes": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\programmes\\programmes.jsonl",
+   "profiles": "data/profiles/challenge",
+   "gold_criteria": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\labels\\criteria_gold.jsonl",
+   "git_commit": "ce1b06a",
+   "started": "Mon Nov 30 15:32:40 2026",
+   "n_pairs": 78
+  },
+  "v3_chal_oss_r1": {
+   "name": "v3_chal_oss_r1",
+   "systems": [
+    "B1",
+    "S2"
+   ],
+   "models": [
+    "gpt-oss-20b"
+   ],
+   "runs": 1,
+   "run_start": 1,
+   "split": "test",
+   "limit": null,
+   "context": "retrieved",
+   "temperature": 0.0,
+   "oracle": true,
+   "today": null,
+   "no_cache": false,
+   "stop_on_quota": 5,
+   "pairs": "data/labels/challenge_pairs.csv",
+   "programmes": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\programmes\\programmes.jsonl",
+   "profiles": "data/profiles/challenge",
+   "gold_criteria": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\labels\\criteria_gold.jsonl",
+   "git_commit": "ce1b06a",
+   "started": "Mon Nov 30 15:32:32 2026",
+   "n_pairs": 78
+  },
+  "v3_chal_oss_r2": {
+   "name": "v3_chal_oss_r2",
+   "systems": [
+    "B1",
+    "S2"
+   ],
+   "models": [
+    "gpt-oss-20b"
+   ],
+   "runs": 1,
+   "run_start": 2,
+   "split": "test",
+   "limit": null,
+   "context": "retrieved",
+   "temperature": 0.0,
+   "oracle": true,
+   "today": null,
+   "no_cache": false,
+   "stop_on_quota": 5,
+   "pairs": "data/labels/challenge_pairs.csv",
+   "programmes": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\programmes\\programmes.jsonl",
+   "profiles": "data/profiles/challenge",
+   "gold_criteria": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\labels\\criteria_gold.jsonl",
+   "git_commit": "ce1b06a",
+   "started": "Mon Nov 30 15:32:43 2026",
+   "n_pairs": 78
+  },
+  "v3_chal_oss_s1_r1": {
+   "name": "v3_chal_oss_s1_r1",
+   "systems": [
+    "S1"
+   ],
+   "models": [
+    "gpt-oss-20b"
+   ],
+   "runs": 1,
+   "run_start": 1,
+   "split": "test",
+   "limit": null,
+   "context": "retrieved",
+   "temperature": 0.0,
+   "oracle": false,
+   "today": null,
+   "no_cache": false,
+   "stop_on_quota": 5,
+   "pairs": "data/labels/challenge_pairs.csv",
+   "programmes": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\programmes\\programmes.jsonl",
+   "profiles": "data/profiles/challenge",
+   "gold_criteria": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\labels\\criteria_gold.jsonl",
+   "git_commit": "ce1b06a",
+   "started": "Mon Nov 30 17:57:45 2026",
+   "n_pairs": 78
+  },
+  "v3_chal_oss_s1_r2": {
+   "name": "v3_chal_oss_s1_r2",
+   "systems": [
+    "S1"
+   ],
+   "models": [
+    "gpt-oss-20b"
+   ],
+   "runs": 1,
+   "run_start": 2,
+   "split": "test",
+   "limit": null,
+   "context": "retrieved",
+   "temperature": 0.0,
+   "oracle": false,
+   "today": null,
+   "no_cache": false,
+   "stop_on_quota": 5,
+   "pairs": "data/labels/challenge_pairs.csv",
+   "programmes": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\programmes\\programmes.jsonl",
+   "profiles": "data/profiles/challenge",
+   "gold_criteria": "C:\\Users\\eshaa\\OneDrive\\Desktop\\scholarfit\\data\\labels\\criteria_gold.jsonl",
+   "git_commit": "ce1b06a",
+   "started": "Mon Nov 30 18:40:17 2026",
+   "n_pairs": 78
+  }
+ }
+}
