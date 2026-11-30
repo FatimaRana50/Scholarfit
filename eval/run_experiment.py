@@ -36,6 +36,8 @@ def main():
     ap.add_argument("--systems", nargs="+", default=["B1", "S2"])
     ap.add_argument("--models", nargs="+", default=["gemini-flash"])
     ap.add_argument("--runs", type=int, default=3)
+    ap.add_argument("--run-start", type=int, default=0,
+                    help="first run index (seed); e.g. --run-start 1 --runs 1 adds run 1 only, so teammates can run different seeds in parallel")
     ap.add_argument("--split", default="test", choices=["test", "dev", "all"])
     ap.add_argument("--limit", type=int)
     ap.add_argument("--context", default="retrieved", choices=["retrieved", "full"])
@@ -70,7 +72,7 @@ def main():
     k = 0
     quota_hits = 0
     with pred_file.open("a") as f:
-        for run in range(args.runs):
+        for run in range(args.run_start, args.run_start + args.runs):
             for model in args.models:
                 for sysname in systems:
                     if sysname == "B0" and model != args.models[0]:
