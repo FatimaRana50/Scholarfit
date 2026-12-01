@@ -1,0 +1,40 @@
+{
+ "profile_id": "syn051",
+ "date_of_birth": "1991-11-01",
+ "nationality": "Pakistan",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "F.Sc. Pre-Engineering",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 65.2,
+   "grade_scale": "percentage",
+   "grade_scale_max": 100.0
+  },
+  {
+   "level": "bachelor",
+   "title": "BS Mathematics",
+   "field": "Mathematics",
+   "institution": "LUMS",
+   "country": "Pakistan",
+   "duration_years": 4.0,
+   "completed": false,
+   "expected_completion": "2026-06-30",
+   "grade_value": 3.05,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0
+  }
+ ],
+ "english_tests": [
+  {
+   "test": "TOEFL_iBT",
+   "overall": 87.0
+  }
+ ],
+ "work_experience_months": 0,
+ "interests": [
+  "human-computer interaction",
+  "cybersecurity"
+ ]
+}

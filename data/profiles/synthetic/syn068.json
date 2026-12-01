@@ -1,0 +1,35 @@
+{
+ "profile_id": "syn068",
+ "date_of_birth": "2001-04-13",
+ "nationality": "Pakistan",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "F.Sc. Pre-Engineering",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 61.9,
+   "grade_scale": "percentage",
+   "grade_scale_max": 100.0
+  },
+  {
+   "level": "bachelor",
+   "title": "BBA (Hons)",
+   "field": "Business Administration",
+   "institution": "University of the Punjab",
+   "country": "Pakistan",
+   "duration_years": 4.0,
+   "completed": true,
+   "grade_value": 2.48,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0,
+   "grade_scale_min_pass": 2.0
+  }
+ ],
+ "english_tests": [],
+ "work_experience_months": 0,
+ "interests": [
+  "human-computer interaction",
+  "public policy"
+ ]
+}

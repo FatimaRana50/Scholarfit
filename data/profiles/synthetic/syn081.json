@@ -1,0 +1,43 @@
+{
+ "profile_id": "syn081",
+ "date_of_birth": "1997-06-12",
+ "nationality": "Pakistan",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "F.Sc. Pre-Engineering",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 65.9,
+   "grade_scale": "percentage",
+   "grade_scale_max": 100.0
+  },
+  {
+   "level": "bachelor",
+   "title": "BS Mathematics",
+   "field": "Mathematics",
+   "institution": "UET Lahore",
+   "country": "Pakistan",
+   "duration_years": 4.0,
+   "completed": false,
+   "expected_completion": "2026-06-30",
+   "grade_value": 2.99,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0,
+   "grade_scale_min_pass": 1.0
+  }
+ ],
+ "english_tests": [
+  {
+   "test": "IELTS",
+   "overall": 5.5,
+   "min_band": 4.5
+  }
+ ],
+ "english_medium_instruction": true,
+ "work_experience_months": 0,
+ "interests": [
+  "finance",
+  "cybersecurity"
+ ]
+}

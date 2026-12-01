@@ -1,0 +1,36 @@
+{
+ "profile_id": "syn095",
+ "date_of_birth": "1995-02-17",
+ "nationality": "Pakistan",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "F.Sc. Pre-Engineering",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 56.2,
+   "grade_scale": "percentage",
+   "grade_scale_max": 100.0
+  },
+  {
+   "level": "bachelor",
+   "title": "BBA (Hons)",
+   "field": "Business Administration",
+   "institution": "FAST-NUCES Islamabad",
+   "country": "Pakistan",
+   "duration_years": 4.0,
+   "completed": false,
+   "expected_completion": "2026-06-30",
+   "grade_value": 3.08,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0
+  }
+ ],
+ "english_tests": [],
+ "english_medium_instruction": true,
+ "work_experience_months": 3,
+ "interests": [
+  "natural language processing",
+  "renewable energy"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "profile_id": "syn069",
+ "date_of_birth": "2001-11-13",
+ "nationality": "Nepal",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "F.Sc. Pre-Engineering",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 71.5,
+   "grade_scale": "percentage",
+   "grade_scale_max": 100.0
+  },
+  {
+   "level": "bachelor",
+   "title": "BBA (Hons)",
+   "field": "Business Administration",
+   "institution": "University of Peshawar",
+   "country": "Pakistan",
+   "duration_years": 4.0,
+   "completed": true,
+   "grade_value": 2.4,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0
+  },
+  {
+   "level": "master",
+   "title": "MS Data Science",
+   "field": "Data Science",
+   "institution": "Quaid-i-Azam University",
+   "country": "Pakistan",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 2.72,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0
+  }
+ ],
+ "english_tests": [
+  {
+   "test": "IELTS",
+   "overall": 5.5,
+   "min_band": 4.5
+  }
+ ],
+ "work_experience_months": 17,
+ "interests": [
+  "distributed systems",
+  "natural language processing"
+ ]
+}

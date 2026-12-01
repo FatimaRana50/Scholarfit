@@ -1,4 +1,4 @@
 model,n_cvs,field_accuracy,schema_valid_rate,p50_latency_s,p95_latency_s,mean_cost_usd
-rules-baseline,50,0.6478,1.0,0.0,0.0,0.0
-gemini-flash,50,0.966,1.0,0.02,0.025,0.0
-gpt-oss-20b,50,0.9423,0.98,0.021,0.036,
+rules-baseline,100,0.652,1.0,0.0,0.0,0.0
+gemini-flash-lite,100,0.9649,1.0,0.02,6.256,0.0
+gpt-oss-20b,100,0.9411,1.0,3.02,50.937,0.0
