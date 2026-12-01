@@ -1,0 +1,12 @@
+{
+ "gemini-flash-lite": {
+  "criteria": 297,
+  "unsupported_quotes": 6,
+  "rate": 0.0202
+ },
+ "gpt-oss-20b": {
+  "criteria": 299,
+  "unsupported_quotes": 15,
+  "rate": 0.0502
+ }
+}

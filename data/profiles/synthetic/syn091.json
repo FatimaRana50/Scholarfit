@@ -1,0 +1,54 @@
+{
+ "profile_id": "syn091",
+ "date_of_birth": "1999-10-23",
+ "nationality": "Pakistan",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "F.Sc. Pre-Engineering",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 58.1,
+   "grade_scale": "percentage",
+   "grade_scale_max": 100.0
+  },
+  {
+   "level": "bachelor",
+   "title": "BS Mathematics",
+   "field": "Mathematics",
+   "institution": "NED University Karachi",
+   "country": "Pakistan",
+   "duration_years": 4.0,
+   "completed": true,
+   "grade_value": 3.03,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0,
+   "grade_scale_min_pass": 1.0
+  },
+  {
+   "level": "master",
+   "title": "MS Computer Science",
+   "field": "Computer Science",
+   "institution": "COMSATS University Islamabad",
+   "country": "Pakistan",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 3.7,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0,
+   "grade_scale_min_pass": 1.0
+  }
+ ],
+ "english_tests": [
+  {
+   "test": "IELTS",
+   "overall": 6.5,
+   "min_band": 6.0
+  }
+ ],
+ "work_experience_months": 30,
+ "interests": [
+  "distributed systems",
+  "robotics"
+ ]
+}

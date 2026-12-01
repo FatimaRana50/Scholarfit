@@ -1,0 +1,48 @@
+{
+ "profile_id": "syn076",
+ "date_of_birth": "2004-07-10",
+ "nationality": "Pakistan",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "F.Sc. Pre-Engineering",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 62.7,
+   "grade_scale": "percentage",
+   "grade_scale_max": 100.0
+  },
+  {
+   "level": "bachelor",
+   "title": "BS Software Engineering",
+   "field": "Software Engineering",
+   "institution": "Bahria University",
+   "country": "Pakistan",
+   "duration_years": 4.0,
+   "completed": true,
+   "grade_value": 3.55,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0,
+   "grade_scale_min_pass": 1.0
+  },
+  {
+   "level": "master",
+   "title": "MS Data Science",
+   "field": "Data Science",
+   "institution": "LUMS",
+   "country": "Pakistan",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 3.06,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0,
+   "grade_scale_min_pass": 2.0
+  }
+ ],
+ "english_tests": [],
+ "work_experience_months": 36,
+ "interests": [
+  "public policy",
+  "machine learning"
+ ]
+}

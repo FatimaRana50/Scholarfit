@@ -1,0 +1,14 @@
+field,accuracy,n
+completed,0.9694,229
+date_of_birth,1,100
+duration_years,0.9432,229
+english_medium_instruction,1,100
+grade_scale,0.9825,229
+grade_scale_max,0.9956,229
+grade_scale_min_pass,1,229
+grade_value,0.9956,229
+min_band,0.3492,63
+nationality,1,100
+none,1,37
+overall,1,63
+work_experience_months,0.99,100

@@ -1,0 +1,47 @@
+{
+ "profile_id": "syn057",
+ "date_of_birth": "1997-04-13",
+ "nationality": "Pakistan",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "F.Sc. Pre-Engineering",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 86.4,
+   "grade_scale": "percentage",
+   "grade_scale_max": 100.0
+  },
+  {
+   "level": "bachelor",
+   "title": "BS English",
+   "field": "English Literature",
+   "institution": "UET Lahore",
+   "country": "Pakistan",
+   "duration_years": 4.0,
+   "completed": true,
+   "grade_value": 3.68,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0
+  },
+  {
+   "level": "master",
+   "title": "MS English Literature",
+   "field": "English Literature",
+   "institution": "Bahria University",
+   "country": "Pakistan",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 2.85,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0
+  }
+ ],
+ "english_tests": [],
+ "english_medium_instruction": true,
+ "work_experience_months": 36,
+ "interests": [
+  "public policy",
+  "finance"
+ ]
+}

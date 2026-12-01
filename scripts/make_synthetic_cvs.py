@@ -1,6 +1,7 @@
 """Generate synthetic CVs with known (gold) profiles.
 
   python scripts/make_synthetic_cvs.py --n 50 --seed 7
+  python scripts/make_synthetic_cvs.py --start 51 --n 50 --seed 8     # 50 more for the A4 test set
 
 Writes data/profiles/synthetic/<id>.json (gold Profile) and <id>.pdf or <id>.docx.
 Because each CV is rendered FROM its gold profile, the labels are exact by
@@ -224,11 +225,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=50)
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--start", type=int, default=1, help="first CV number; --start 51 --n 50 --seed 8 adds syn051-syn100 without touching syn001-syn050")
     args = ap.parse_args()
     out = ROOT / "data" / "profiles" / "synthetic"
     out.mkdir(parents=True, exist_ok=True)
     rng = random.Random(args.seed)
-    for i in range(1, args.n + 1):
+    for i in range(args.start, args.start + args.n):
         prof, doc = make_profile(i, rng)
         (out / f"{prof.profile_id}.json").write_text(prof.model_dump_json(indent=1, exclude_none=True))
         if i % 4 == 0:

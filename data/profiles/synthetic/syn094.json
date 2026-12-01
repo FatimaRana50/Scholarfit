@@ -1,0 +1,52 @@
+{
+ "profile_id": "syn094",
+ "date_of_birth": "1994-01-07",
+ "nationality": "Pakistan",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "F.Sc. Pre-Engineering",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 72.3,
+   "grade_scale": "percentage",
+   "grade_scale_max": 100.0
+  },
+  {
+   "level": "bachelor",
+   "title": "BS Data Science",
+   "field": "Data Science",
+   "institution": "University of Peshawar",
+   "country": "Pakistan",
+   "duration_years": 4.0,
+   "completed": true,
+   "grade_value": 2.54,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0
+  },
+  {
+   "level": "master",
+   "title": "MS Data Science",
+   "field": "Data Science",
+   "institution": "LUMS",
+   "country": "Pakistan",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 3.55,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0
+  }
+ ],
+ "english_tests": [
+  {
+   "test": "IELTS",
+   "overall": 5.5,
+   "min_band": 4.5
+  }
+ ],
+ "work_experience_months": 2,
+ "interests": [
+  "machine learning",
+  "finance"
+ ]
+}

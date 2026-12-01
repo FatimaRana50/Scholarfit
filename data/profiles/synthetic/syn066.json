@@ -1,0 +1,36 @@
+{
+ "profile_id": "syn066",
+ "date_of_birth": "2002-09-29",
+ "nationality": "Nepal",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "F.Sc. Pre-Engineering",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 62.8,
+   "grade_scale": "percentage",
+   "grade_scale_max": 100.0
+  },
+  {
+   "level": "bachelor",
+   "title": "BBA (Hons)",
+   "field": "Business Administration",
+   "institution": "LUMS",
+   "country": "Pakistan",
+   "duration_years": 4.0,
+   "completed": false,
+   "expected_completion": "2026-06-30",
+   "grade_value": 2.62,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0,
+   "grade_scale_min_pass": 2.0
+  }
+ ],
+ "english_tests": [],
+ "work_experience_months": 0,
+ "interests": [
+  "computer vision",
+  "finance"
+ ]
+}

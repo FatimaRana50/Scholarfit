@@ -1,0 +1,44 @@
+{
+ "profile_id": "syn093",
+ "date_of_birth": "1990-08-30",
+ "nationality": "India",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "A-Levels",
+   "duration_years": 2.0,
+   "completed": true
+  },
+  {
+   "level": "bachelor",
+   "title": "B.Sc. (Physics, Mathematics)",
+   "field": "Physics and Mathematics",
+   "institution": "Bahria University",
+   "country": "Pakistan",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 50.8,
+   "grade_scale": "percentage",
+   "grade_scale_max": 100.0
+  },
+  {
+   "level": "master",
+   "title": "M.Sc. Mathematics",
+   "field": "Mathematics",
+   "institution": "UET Lahore",
+   "country": "Pakistan",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 64.8,
+   "grade_scale": "percentage",
+   "grade_scale_max": 100.0
+  }
+ ],
+ "english_tests": [],
+ "english_medium_instruction": true,
+ "work_experience_months": 32,
+ "interests": [
+  "robotics",
+  "machine learning"
+ ]
+}

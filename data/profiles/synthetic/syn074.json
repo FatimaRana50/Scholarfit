@@ -1,0 +1,40 @@
+{
+ "profile_id": "syn074",
+ "date_of_birth": "1990-04-20",
+ "nationality": "Bangladesh",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "F.Sc. Pre-Engineering",
+   "duration_years": 2.0,
+   "completed": true,
+   "grade_value": 84.9,
+   "grade_scale": "percentage",
+   "grade_scale_max": 100.0
+  },
+  {
+   "level": "bachelor",
+   "title": "BS English",
+   "field": "English Literature",
+   "institution": "COMSATS University Islamabad",
+   "country": "Pakistan",
+   "duration_years": 4.0,
+   "completed": true,
+   "grade_value": 3.42,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0
+  }
+ ],
+ "english_tests": [
+  {
+   "test": "IELTS",
+   "overall": 6.5,
+   "min_band": 5.5
+  }
+ ],
+ "work_experience_months": 36,
+ "interests": [
+  "computer vision",
+  "machine learning"
+ ]
+}

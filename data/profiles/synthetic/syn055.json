@@ -1,0 +1,32 @@
+{
+ "profile_id": "syn055",
+ "date_of_birth": "2002-11-05",
+ "nationality": "Pakistan",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "A-Levels",
+   "duration_years": 2.0,
+   "completed": true
+  },
+  {
+   "level": "bachelor",
+   "title": "BE Mechanical Engineering",
+   "field": "Mechanical Engineering",
+   "institution": "UET Lahore",
+   "country": "Pakistan",
+   "duration_years": 4.0,
+   "completed": true,
+   "grade_value": 2.97,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0,
+   "grade_scale_min_pass": 2.0
+  }
+ ],
+ "english_tests": [],
+ "work_experience_months": 8,
+ "interests": [
+  "natural language processing",
+  "human-computer interaction"
+ ]
+}

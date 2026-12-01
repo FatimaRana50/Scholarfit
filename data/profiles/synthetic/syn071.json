@@ -1,0 +1,39 @@
+{
+ "profile_id": "syn071",
+ "date_of_birth": "1999-07-19",
+ "nationality": "Nepal",
+ "degrees": [
+  {
+   "level": "intermediate",
+   "title": "A-Levels",
+   "duration_years": 2.0,
+   "completed": true
+  },
+  {
+   "level": "bachelor",
+   "title": "BS Software Engineering",
+   "field": "Software Engineering",
+   "institution": "COMSATS University Islamabad",
+   "country": "Pakistan",
+   "duration_years": 4.0,
+   "completed": false,
+   "expected_completion": "2026-06-30",
+   "grade_value": 2.68,
+   "grade_scale": "cgpa_4",
+   "grade_scale_max": 4.0,
+   "grade_scale_min_pass": 1.0
+  }
+ ],
+ "english_tests": [
+  {
+   "test": "IELTS",
+   "overall": 7.5,
+   "min_band": 6.5
+  }
+ ],
+ "work_experience_months": 0,
+ "interests": [
+  "renewable energy",
+  "robotics"
+ ]
+}
