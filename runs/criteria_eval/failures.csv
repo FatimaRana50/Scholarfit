@@ -1,96 +1,293 @@
 model,context,programme_id,type,gold_text,problem
-gemini-flash-lite,retrieved,em-cosi,other,Applicants must have completed at least 5 ECTS University level course on any programming language,MISSED
+gemini-flash-lite,retrieved,chevening-eligibility,other,Be resident in an ODA‑eligible country if applying for an award from an ODA‑eligible country,MISSED
+gemini-flash-lite,retrieved,chevening-eligibility,other,Commit to returning to your home country for at least two years after the scholarship ends,MISSED
+gemini-flash-lite,retrieved,chevening-eligibility,degree_level,Hold an undergraduate degree that qualifies you for a UK master’s programme,final_year_allowed: gold=False pred=None
+gemini-flash-lite,retrieved,chevening-eligibility,other,Must have finished your undergraduate studies at least two years before the application deadline,MISSED
+gemini-flash-lite,retrieved,daad-epos-goettingen,other,Interview process: shortlisted candidates will be invited to a virtual interview of about 15 minutes,MISSED
+gemini-flash-lite,retrieved,em-bdma,degree_level,Applicants must hold a degree allowing them to successfully pursue a master’s degree in Data Science.,MISSED
 gemini-flash-lite,retrieved,em-cosi,other,at least 5 ECTS in mathematics,MISSED
+gemini-flash-lite,retrieved,em-cosi,english_test,"A TOEFL-test with a minimum score of 90 points, An IELTS-test with a minimum score of band 6.5, A Pearson’s language test with a score of at least 62 points, A Cambridge Advance Language test, Documentation that they meet the level B2 within the CEFR","english_min_scores: gold={'TOEFL_iBT': 90.0, 'IELTS': 6.5, 'PTE': 62.0} pred={'TOEFL_iBT': 90.0, 'IELTS': 6.5, 'Pearson': 62.0}"
 gemini-flash-lite,retrieved,em-cybersure,years_of_education,The scope of a relevant degree awarded by a higher education institution must be equivalent to 180 ECTS credits or at least three years of full-time study.,min_years: gold=15.0 pred=3.0
+gemini-flash-lite,retrieved,em-cybersure,english_test,"The accepted language tests and their minimum score requirements include IELTS 6.5 with writing 6.0, TOEFL iBT 92 with writing 22 (for exams completed before 21.1.2026), TOEFL iBT 4.5 (for exams taken on or after 21.1.2026), C1 Advanced (A, B, or C), and C2 Proficiency (A, B, C or C1).","english_min_scores: gold={'IELTS': 6.5, 'TOEFL_iBT': 92.0, 'C1_Advanced': 1.0, 'C2_Proficiency': 1.0} pred={'IELTS': 6.5}"
+gemini-flash-lite,retrieved,em-cybersure,min_grade,Strong academic record with minimum GPA requirements,MISSED
+gemini-flash-lite,retrieved,em-cybersure,other,Clear statement of purpose demonstrating interest in cybersecurity,MISSED
+gemini-flash-lite,retrieved,em-cybersure,other,Two academic or professional recommendation letters,MISSED
+gemini-flash-lite,retrieved,em-cyberus,english_test,"Proof of proficiency in English measured by international tests: Cambridge General English FCE, IELTS (Academic) 5.5, TOEFL (paper based) 570, TOEFL (computer based) 230, TOEFL (internet based) 72.","english_min_scores: gold={'IELTS': 5.5, 'TOEFL_pBT': 570.0, 'TOEFL_cBT': 230.0, 'TOEFL_iBT': 72.0} pred={'B2': 0.0}"
+gemini-flash-lite,retrieved,em-cyberus,other,Two (minimum) or three (maximum) letters from referees on official headed paper.,MISSED
+gemini-flash-lite,retrieved,em-ifros,other,personal motivation letter and letters of recommendation,MISSED
+gemini-flash-lite,retrieved,em-jemaro,degree_level,"Non-European or European students who already hold a first university degree with 180 ECTS, after at least three years of university studies (at the bachelor of Science level)",final_year_allowed: gold=None pred=False
 gemini-flash-lite,retrieved,em-jemaro,years_of_education,after at least three years of university studies,min_years: gold=15.0 pred=3.0
+gemini-flash-lite,retrieved,fulbright-degree,other,MBA and Public Policy/Administration applicants require 2 years of work experience in the relevant field.,MISSED
+gemini-flash-lite,retrieved,fulbright-degree,other,Dual U.S./Pakistan nationals are ineligible.,MISSED
+gemini-flash-lite,retrieved,fulbright-degree,other,"Employees/contractors of the Fulbright organization, the U.S. Department of State, or USAID and their families are ineligible.",MISSED
+gemini-flash-lite,retrieved,fulbright-degree,other,Applicants who have already availed one scholarship award for any Fulbright program are ineligible.,MISSED
+gemini-flash-lite,retrieved,fulbright-degree,other,Persons already studying in the U.S. or on a work/residence/student visa in any country are ineligible.,MISSED
+gemini-flash-lite,retrieved,hec-azs,english_test,"For undergraduate programmes, minimum IELTS 5 (TOEFL 40)",english_waiver_medium_of_instruction: gold=None pred=True
+gemini-flash-lite,retrieved,hec-azs,english_test,"For postgraduate programmes, minimum IELTS 5.5 (TOEFL 50)",english_waiver_medium_of_instruction: gold=None pred=True
+gemini-flash-lite,retrieved,hec-azs,other,Applicants willing to study in Russian must provide proof of Russian language proficiency or have previous education in Russian,MISSED
+gemini-flash-lite,retrieved,hec-azs,other,Applicants willing to study in Turkish must provide proof of Turkish language proficiency or have previous education in Turkish,MISSED
+gemini-flash-lite,retrieved,hec-azs,other,"Applicants willing to study in Azerbaijani must provide proof of English, Russian or Turkish language proficiency or have previous education in one of those languages",MISSED
+gemini-flash-lite,retrieved,hec-azs,other,"USAT/HAT test score must be valid and obtained on or after March 20, 2025",MISSED
+gemini-flash-lite,retrieved,hec-azs,other,Nomination criteria based on USAT/HAT test score; final selection will be based on USAT/HAT test score only after fulfillment of above basic eligibility criteria,MISSED
+gemini-flash-lite,retrieved,hec-azs,other,"Applicants applying for professional degrees must confirm accreditation from the respective councils (e.g., PMDC, PEC, PNC, PCATP, PBC, PVMC, PCP)",MISSED
+gemini-flash-lite,retrieved,hec-azs,other,Applicants applying for medical/dental fields must follow updated instructions/public notices issued by the PMDC regarding admissions in foreign institutions,MISSED
+gemini-flash-lite,retrieved,hec-azs,other,"For study in English, the language of the previous education must also be English.",MISSED
+gemini-flash-lite,retrieved,sh-cs-1530,other,"At least 60 credits in relevant areas: mathematical/natural sciences (15), computer science fundamentals (15), information technology fundamentals (30).",MISSED
+gemini-flash-lite,retrieved,sh-cs-1530,other,applicants with fewer than 30 credits are not eligible.,MISSED
 gemini-flash-lite,retrieved,sh-cs-1530,other,Required documents: BSc degree and full transcripts (notarized English translations); course syllabi may be requested; passport copy; medical certificate no older than one month; CV up to two pages.,MISSED
 gemini-flash-lite,retrieved,sh-cs-1530,other,oral interview (20),MISSED
+gemini-flash-lite,retrieved,sh-cs-2720,other,Sufficient computer-engineering knowledge demonstrated in an online entrance test; minimum score applies.,MISSED
+gemini-flash-lite,retrieved,sh-cs-2720,other,Motivation letter required.,MISSED
+gemini-flash-lite,retrieved,sh-cs-2720,other,Online written/oral computer-engineering test in English.,MISSED
+gemini-flash-lite,retrieved,sh-cs-elte,other,at least 60 ECTS in CS/math-related subjects,MISSED
+gemini-flash-lite,retrieved,sh-cs-elte,other,Motivation letter required.,MISSED
 gemini-flash-lite,retrieved,sh-cs-elte,other,Online entrance exam including programming task.,MISSED
+gemini-flash-lite,retrieved,sh-cs-ukraine,english_test,"English at B2; listed examples: TOEFL iBT 72 or RPDT 72, Cambridge First Certificate grade B, IELTS 5.5, LanguageCert B2.","english_min_scores: gold={'TOEFL_iBT': 72.0, 'IELTS': 5.5} pred={'TOEFL_iBT': 72.0, 'RPDT': 72.0, 'IELTS': 5.5}"
+gemini-flash-lite,retrieved,sh-cs-ukraine,other,"Required documents: degree, full transcripts (notarized English translations), passport, medical certificate within one month, CV max 2 pages; syllabi may be requested. Recommendation letters optional.",MISSED
+gemini-flash-lite,retrieved,sh-cs-ukraine,other,Motivation letter required.,MISSED
 gemini-flash-lite,retrieved,sh-cs-ukraine,other,"Maximum 100 points: diploma (20), relevant course grades (50), oral Skype interview (20), extras (10). Minimum 50 points.",MISSED
-gemini-flash-lite,full,em-cosi,other,Applicants must have completed at least 5 ECTS University level course on any programming language,MISSED
+gemini-flash-lite,retrieved,sh-cse-budapest,english_test,"English proof via IELTS 5.5, Cambridge B2 First 160, TOEFL iBT 72, Trinity ISE II, TOEIC Listening 400/Reading 385/Speaking 160/Writing 150, Pearson PTE 50, Duolingo 100, or MOI certificate","english_min_scores: gold={'IELTS': 5.5, 'Cambridge': 160.0, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0} pred={'IELTS': 5.5, 'Cambridge B2 First': 160.0, 'TOEFL iBT': 72.0, 'Pearson PTE': 50.0, 'Duolingo': 100.0}"
+gemini-flash-lite,retrieved,sh-cse-budapest,other,Computer engineering knowledge assessed through online entrance test,MISSED
+gemini-flash-lite,retrieved,sh-cse-budapest,other,Motivation letter required,MISSED
+gemini-flash-lite,retrieved,sh-cse-budapest,other,Written/oral online computer-engineering exam in English,MISSED
+gemini-flash-lite,retrieved,sh-cse-ppke,other,Preliminary studies and documents are evaluated.,MISSED
+gemini-flash-lite,retrieved,sh-cse-ppke,other,"Online written test on Moodle; subjects: Physics and Electronics, Mathematics, and Computer Science.",MISSED
+gemini-flash-lite,retrieved,sh-cse-ppke,other,Applicants with the best online-test results proceed to a video interview.,MISSED
+gemini-flash-lite,retrieved,sh-cse-ppke,other,"Required video submission answering why PPKE and Computer Science Engineering MSc, relationship of BSc thesis to the MSc, and future plans.",MISSED
+gemini-flash-lite,retrieved,tb-criteria,age_limit,Being under the age of 50 for Research Scholarship,MISSED
+gemini-flash-lite,retrieved,tb-criteria,degree_level,Graduates or those who will graduate at the end of the current academic year (before August),required_level: gold=DegreeLevel.BACHELOR pred=None
+gemini-flash-lite,retrieved,tb-criteria,other,Individuals currently enrolled in Turkish universities at the level they apply for are ineligible.,MISSED
+gemini-flash-lite,full,chevening-eligibility,other,Be resident in an ODA‑eligible country if applying for an award from an ODA‑eligible country,MISSED
+gemini-flash-lite,full,chevening-eligibility,other,Commit to returning to your home country for at least two years after the scholarship ends,MISSED
+gemini-flash-lite,full,chevening-eligibility,degree_level,Hold an undergraduate degree that qualifies you for a UK master’s programme,final_year_allowed: gold=False pred=None
+gemini-flash-lite,full,chevening-eligibility,other,Must have finished your undergraduate studies at least two years before the application deadline,MISSED
+gemini-flash-lite,full,daad-epos-goettingen,other,Interview process: shortlisted candidates will be invited to a virtual interview of about 15 minutes,MISSED
+gemini-flash-lite,full,em-bdma,degree_level,Applicants must hold a degree allowing them to successfully pursue a master’s degree in Data Science.,MISSED
 gemini-flash-lite,full,em-cosi,other,at least 5 ECTS in mathematics,MISSED
+gemini-flash-lite,full,em-cosi,english_test,"A TOEFL-test with a minimum score of 90 points, An IELTS-test with a minimum score of band 6.5, A Pearson’s language test with a score of at least 62 points, A Cambridge Advance Language test, Documentation that they meet the level B2 within the CEFR","english_min_scores: gold={'TOEFL_iBT': 90.0, 'IELTS': 6.5, 'PTE': 62.0} pred={'TOEFL_iBT': 90.0, 'IELTS': 6.5, 'Pearson': 62.0}"
 gemini-flash-lite,full,em-cybersure,years_of_education,The scope of a relevant degree awarded by a higher education institution must be equivalent to 180 ECTS credits or at least three years of full-time study.,min_years: gold=15.0 pred=3.0
-gemini-flash-lite,full,em-cybersure,english_test,"The accepted language tests and their minimum score requirements include IELTS 6.5 with writing 6.0, TOEFL iBT 92 with writing 22 (for exams completed before 21.1.2026), TOEFL iBT 4.5 (for exams taken on or after 21.1.2026), C1 Advanced (A, B, or C), and C2 Proficiency (A, B, C or C1).","english_min_scores: gold={'IELTS': 6.5, 'TOEFL_iBT': 92.0, 'C1_Advanced': 1.0, 'C2_Proficiency': 1.0} pred={'IELTS': 6.5, 'TOEFL_iBT': 92.0}"
-gemini-flash-lite,full,em-cybersure,min_grade,Strong academic record with minimum GPA requirements,grade_scale: gold=None pred=GradeScale.OTHER
+gemini-flash-lite,full,em-cybersure,english_test,"The accepted language tests and their minimum score requirements include IELTS 6.5 with writing 6.0, TOEFL iBT 92 with writing 22 (for exams completed before 21.1.2026), TOEFL iBT 4.5 (for exams taken on or after 21.1.2026), C1 Advanced (A, B, or C), and C2 Proficiency (A, B, C or C1).","english_min_scores: gold={'IELTS': 6.5, 'TOEFL_iBT': 92.0, 'C1_Advanced': 1.0, 'C2_Proficiency': 1.0} pred={'IELTS': 6.5}"
+gemini-flash-lite,full,em-cybersure,min_grade,Strong academic record with minimum GPA requirements,MISSED
 gemini-flash-lite,full,em-cybersure,other,Clear statement of purpose demonstrating interest in cybersecurity,MISSED
 gemini-flash-lite,full,em-cybersure,other,Two academic or professional recommendation letters,MISSED
-gemini-flash-lite,full,em-cyberus,work_experience,bachelor and 3 years of experience or master in a related field,min_work_months: gold=36 pred=60
-gemini-flash-lite,full,em-cyberus,work_experience,exceptional five-years' professional experience minimum,MISSED
+gemini-flash-lite,full,em-cyberus,english_test,"Proof of proficiency in English measured by international tests: Cambridge General English FCE, IELTS (Academic) 5.5, TOEFL (paper based) 570, TOEFL (computer based) 230, TOEFL (internet based) 72.","english_min_scores: gold={'IELTS': 5.5, 'TOEFL_pBT': 570.0, 'TOEFL_cBT': 230.0, 'TOEFL_iBT': 72.0} pred={'B2': 0.0}"
 gemini-flash-lite,full,em-cyberus,other,Students who are invited to an interview should upload the following documents on the platform before the deadline given in the notification letter.,MISSED
 gemini-flash-lite,full,em-cyberus,other,Two (minimum) or three (maximum) letters from referees on official headed paper.,MISSED
+gemini-flash-lite,full,em-ifros,other,personal motivation letter and letters of recommendation,MISSED
+gemini-flash-lite,full,em-jemaro,degree_level,"Non-European or European students who already hold a first university degree with 180 ECTS, after at least three years of university studies (at the bachelor of Science level)",final_year_allowed: gold=None pred=False
 gemini-flash-lite,full,em-jemaro,years_of_education,after at least three years of university studies,min_years: gold=15.0 pred=3.0
-gemini-flash-lite,full,mext-research-guidelines,nationality,Applicants must have the nationality of a country that has diplomatic relations with Japan. An applicant who has Japanese nationality at the time of application is not eligible.,nationalities_excluded: gold=['Japan'] pred=[]
+gemini-flash-lite,full,fulbright-degree,other,Applicants who have already availed one scholarship award for any Fulbright program are ineligible.,MISSED
+gemini-flash-lite,full,fulbright-degree,other,Persons already studying in the U.S. or on a work/residence/student visa in any country are ineligible.,MISSED
+gemini-flash-lite,full,hec-azs,english_test,"For undergraduate programmes, minimum IELTS 5 (TOEFL 40)",english_waiver_medium_of_instruction: gold=None pred=True
+gemini-flash-lite,full,hec-azs,english_test,"For postgraduate programmes, minimum IELTS 5.5 (TOEFL 50)",english_waiver_medium_of_instruction: gold=None pred=True
+gemini-flash-lite,full,hec-azs,other,Applicants willing to study in Russian must provide proof of Russian language proficiency or have previous education in Russian,MISSED
+gemini-flash-lite,full,hec-azs,other,Applicants willing to study in Turkish must provide proof of Turkish language proficiency or have previous education in Turkish,MISSED
+gemini-flash-lite,full,hec-azs,other,"Applicants willing to study in Azerbaijani must provide proof of English, Russian or Turkish language proficiency or have previous education in one of those languages",MISSED
+gemini-flash-lite,full,hec-azs,other,"USAT/HAT test score must be valid and obtained on or after March 20, 2025",MISSED
+gemini-flash-lite,full,hec-azs,other,Nomination criteria based on USAT/HAT test score; final selection will be based on USAT/HAT test score only after fulfillment of above basic eligibility criteria,MISSED
+gemini-flash-lite,full,hec-azs,other,"Applicants applying for professional degrees must confirm accreditation from the respective councils (e.g., PMDC, PEC, PNC, PCATP, PBC, PVMC, PCP)",MISSED
+gemini-flash-lite,full,hec-azs,other,Applicants applying for medical/dental fields must follow updated instructions/public notices issued by the PMDC regarding admissions in foreign institutions,MISSED
+gemini-flash-lite,full,hec-azs,other,"For study in English, the language of the previous education must also be English.",MISSED
+gemini-flash-lite,full,sh-cs-1530,other,"At least 60 credits in relevant areas: mathematical/natural sciences (15), computer science fundamentals (15), information technology fundamentals (30).",MISSED
+gemini-flash-lite,full,sh-cs-1530,other,applicants with fewer than 30 credits are not eligible.,MISSED
 gemini-flash-lite,full,sh-cs-1530,other,Required documents: BSc degree and full transcripts (notarized English translations); course syllabi may be requested; passport copy; medical certificate no older than one month; CV up to two pages.,MISSED
 gemini-flash-lite,full,sh-cs-1530,other,oral interview (20),MISSED
+gemini-flash-lite,full,sh-cs-2720,other,Sufficient computer-engineering knowledge demonstrated in an online entrance test; minimum score applies.,MISSED
+gemini-flash-lite,full,sh-cs-2720,other,Motivation letter required.,MISSED
+gemini-flash-lite,full,sh-cs-2720,other,Online written/oral computer-engineering test in English.,MISSED
+gemini-flash-lite,full,sh-cs-elte,other,at least 60 ECTS in CS/math-related subjects,MISSED
+gemini-flash-lite,full,sh-cs-elte,other,Motivation letter required.,MISSED
 gemini-flash-lite,full,sh-cs-elte,other,Online entrance exam including programming task.,MISSED
+gemini-flash-lite,full,sh-cs-ukraine,english_test,"English at B2; listed examples: TOEFL iBT 72 or RPDT 72, Cambridge First Certificate grade B, IELTS 5.5, LanguageCert B2.","english_min_scores: gold={'TOEFL_iBT': 72.0, 'IELTS': 5.5} pred={'TOEFL_iBT': 72.0, 'RPDT': 72.0, 'IELTS': 5.5}"
+gemini-flash-lite,full,sh-cs-ukraine,other,"Required documents: degree, full transcripts (notarized English translations), passport, medical certificate within one month, CV max 2 pages; syllabi may be requested. Recommendation letters optional.",MISSED
+gemini-flash-lite,full,sh-cs-ukraine,other,Motivation letter required.,MISSED
 gemini-flash-lite,full,sh-cs-ukraine,other,"Maximum 100 points: diploma (20), relevant course grades (50), oral Skype interview (20), extras (10). Minimum 50 points.",MISSED
+gemini-flash-lite,full,sh-cse-budapest,english_test,"English proof via IELTS 5.5, Cambridge B2 First 160, TOEFL iBT 72, Trinity ISE II, TOEIC Listening 400/Reading 385/Speaking 160/Writing 150, Pearson PTE 50, Duolingo 100, or MOI certificate","english_min_scores: gold={'IELTS': 5.5, 'Cambridge': 160.0, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0} pred={'IELTS': 5.5, 'Cambridge B2 First': 160.0, 'TOEFL iBT': 72.0, 'Pearson PTE': 50.0, 'Duolingo': 100.0}"
+gemini-flash-lite,full,sh-cse-budapest,other,Computer engineering knowledge assessed through online entrance test,MISSED
+gemini-flash-lite,full,sh-cse-budapest,other,Motivation letter required,MISSED
+gemini-flash-lite,full,sh-cse-budapest,other,Written/oral online computer-engineering exam in English,MISSED
+gemini-flash-lite,full,sh-cse-ppke,other,Preliminary studies and documents are evaluated.,MISSED
+gemini-flash-lite,full,sh-cse-ppke,other,"Online written test on Moodle; subjects: Physics and Electronics, Mathematics, and Computer Science.",MISSED
+gemini-flash-lite,full,sh-cse-ppke,other,Applicants with the best online-test results proceed to a video interview.,MISSED
+gemini-flash-lite,full,sh-cse-ppke,other,"Required video submission answering why PPKE and Computer Science Engineering MSc, relationship of BSc thesis to the MSc, and future plans.",MISSED
+gemini-flash-lite,full,tb-criteria,age_limit,Being under the age of 50 for Research Scholarship,MISSED
+gemini-flash-lite,full,tb-criteria,degree_level,Graduates or those who will graduate at the end of the current academic year (before August),required_level: gold=DegreeLevel.BACHELOR pred=None
+gemini-flash-lite,full,tb-criteria,other,Individuals currently enrolled in Turkish universities at the level they apply for are ineligible.,MISSED
+gpt-oss-20b,retrieved,chevening-eligibility,other,Commit to returning to your home country for at least two years after the scholarship ends,MISSED
+gpt-oss-20b,retrieved,chevening-eligibility,other,Must have finished your undergraduate studies at least two years before the application deadline,MISSED
 gpt-oss-20b,retrieved,em-bdma,degree_level,Applicants must hold a degree allowing them to successfully pursue a master’s degree in Data Science.,MISSED
 gpt-oss-20b,retrieved,em-cosi,degree_level,A bachelor’s degree from an accredited institution,required_level: gold=DegreeLevel.BACHELOR pred=None
+gpt-oss-20b,retrieved,em-cosi,other,Applicants must have completed at least 5 ECTS University level course on any programming language,MISSED
 gpt-oss-20b,retrieved,em-cosi,other,at least 5 ECTS in mathematics,MISSED
-gpt-oss-20b,retrieved,em-cosi,english_test,"A TOEFL-test with a minimum score of 90 points, An IELTS-test with a minimum score of band 6.5, A Pearson’s language test with a score of at least 62 points, A Cambridge Advance Language test, Documentation that they meet the level B2 within the CEFR","english_min_scores: gold={'TOEFL_iBT': 90.0, 'IELTS': 6.5, 'PTE': 62.0} pred={'TOEFL_iBT': 90.0, 'IELTS': 6.5, 'Pearson': 62.0}; english_min_band: gold={} pred={'IELTS': 6.0}; english_waiver_medium_of_instruction: gold=None pred=False"
+gpt-oss-20b,retrieved,em-cosi,english_test,"A TOEFL-test with a minimum score of 90 points, An IELTS-test with a minimum score of band 6.5, A Pearson’s language test with a score of at least 62 points, A Cambridge Advance Language test, Documentation that they meet the level B2 within the CEFR","english_min_scores: gold={'TOEFL_iBT': 90.0, 'IELTS': 6.5, 'PTE': 62.0} pred={'TOEFL_iBT': 90.0, 'IELTS': 6.5, 'Pearson': 62.0}; english_min_band: gold={} pred={'CEFR_B2': 1.0}; english_waiver_medium_of_instruction: gold=None pred=False"
 gpt-oss-20b,retrieved,em-cybersure,degree_level,Applicants should hold a bachelor degree awarded by a university or a higher education institution.,final_year_allowed: gold=True pred=None
 gpt-oss-20b,retrieved,em-cybersure,min_credits,The scope of a relevant degree awarded by a higher education institution must be equivalent to 180 ECTS credits or at least three years of full-time study.,MISSED
 gpt-oss-20b,retrieved,em-cybersure,years_of_education,The scope of a relevant degree awarded by a higher education institution must be equivalent to 180 ECTS credits or at least three years of full-time study.,MISSED
-gpt-oss-20b,retrieved,em-cybersure,english_test,"The accepted language tests and their minimum score requirements include IELTS 6.5 with writing 6.0, TOEFL iBT 92 with writing 22 (for exams completed before 21.1.2026), TOEFL iBT 4.5 (for exams taken on or after 21.1.2026), C1 Advanced (A, B, or C), and C2 Proficiency (A, B, C or C1).","english_min_scores: gold={'IELTS': 6.5, 'TOEFL_iBT': 92.0, 'C1_Advanced': 1.0, 'C2_Proficiency': 1.0} pred={'IELTS': 6.5, 'TOEFL_iBT': 92.0}; english_waiver_medium_of_instruction: gold=True pred=False"
+gpt-oss-20b,retrieved,em-cybersure,english_test,"The accepted language tests and their minimum score requirements include IELTS 6.5 with writing 6.0, TOEFL iBT 92 with writing 22 (for exams completed before 21.1.2026), TOEFL iBT 4.5 (for exams taken on or after 21.1.2026), C1 Advanced (A, B, or C), and C2 Proficiency (A, B, C or C1).","english_min_scores: gold={'IELTS': 6.5, 'TOEFL_iBT': 92.0, 'C1_Advanced': 1.0, 'C2_Proficiency': 1.0} pred={}; english_waiver_medium_of_instruction: gold=True pred=False"
 gpt-oss-20b,retrieved,em-cybersure,min_grade,Strong academic record with minimum GPA requirements,grade_scale: gold=None pred=GradeScale.OTHER
+gpt-oss-20b,retrieved,em-cybersure,other,Clear statement of purpose demonstrating interest in cybersecurity,MISSED
 gpt-oss-20b,retrieved,em-cybersure,other,Two academic or professional recommendation letters,MISSED
 gpt-oss-20b,retrieved,em-cyberus,degree_level,Copy of a nationally-recognised bachelor's degree (corresponding to at least 180 ECTS) or a master's degree (corresponding to at least 240 ECTS) with a major in computer science or computer engineering.,required_level: gold=DegreeLevel.BACHELOR pred=None
+gpt-oss-20b,retrieved,em-cyberus,min_credits,bachelor's degree corresponding to at least 180 ECTS,min_ects: gold=180.0 pred=None
 gpt-oss-20b,retrieved,em-cyberus,work_experience,bachelor and 3 years of experience or master in a related field,min_work_months: gold=36 pred=None
-gpt-oss-20b,retrieved,em-cyberus,work_experience,exceptional five-years' professional experience minimum,MISSED
-gpt-oss-20b,retrieved,em-cyberus,english_test,"Proof of proficiency in English measured by international tests: Cambridge General English FCE, IELTS (Academic) 5.5, TOEFL (paper based) 570, TOEFL (computer based) 230, TOEFL (internet based) 72.","english_min_scores: gold={'IELTS': 5.5, 'TOEFL_pBT': 570.0, 'TOEFL_cBT': 230.0, 'TOEFL_iBT': 72.0} pred={'IELTS Academic': 5.5, 'TOEFL iBT': 72.0}; english_waiver_medium_of_instruction: gold=None pred=False"
+gpt-oss-20b,retrieved,em-cyberus,work_experience,exceptional five-years' professional experience minimum,min_work_months: gold=60 pred=None
+gpt-oss-20b,retrieved,em-cyberus,english_test,"Proof of proficiency in English measured by international tests: Cambridge General English FCE, IELTS (Academic) 5.5, TOEFL (paper based) 570, TOEFL (computer based) 230, TOEFL (internet based) 72.","english_min_scores: gold={'IELTS': 5.5, 'TOEFL_pBT': 570.0, 'TOEFL_cBT': 230.0, 'TOEFL_iBT': 72.0} pred={}"
+gpt-oss-20b,retrieved,em-cyberus,other,Students who are invited to an interview should upload the following documents on the platform before the deadline given in the notification letter.,MISSED
+gpt-oss-20b,retrieved,em-cyberus,other,Two (minimum) or three (maximum) letters from referees on official headed paper.,MISSED
+gpt-oss-20b,retrieved,em-ifros,min_credits,Admission criteria will be based on outstanding achievement during the applicant’s first degree (180 ECTS),min_ects: gold=180.0 pred=None
 gpt-oss-20b,retrieved,em-ifros,other,personal motivation letter and letters of recommendation,MISSED
-gpt-oss-20b,retrieved,em-jemaro,degree_level,"Non-European or European students who already hold a first university degree with 180 ECTS, after at least three years of university studies (at the bachelor of Science level)",final_year_allowed: gold=None pred=False
 gpt-oss-20b,retrieved,em-jemaro,years_of_education,after at least three years of university studies,min_years: gold=15.0 pred=3.0
+gpt-oss-20b,retrieved,em-jemaro,english_test,"Applicants must write and read fluently in English, proof of English proficiency is requested at the application stage.",english_waiver_medium_of_instruction: gold=None pred=False
+gpt-oss-20b,retrieved,fulbright-degree,degree_level,"Eligible Master's applicants will have a four‑year Bachelor's degree or a Bachelor's and Master's combination (16 years of formal education) and PhD applicants will have Master's, M.Phil., or a comparable degree (18 years of formal education) from an accredited university.",required_level: gold=DegreeLevel.BACHELOR pred=None
+gpt-oss-20b,retrieved,fulbright-degree,years_of_education,Master's applicants must have 16 years of formal education; PhD applicants must have 18 years of formal education.,min_years: gold=16.0 pred=None
+gpt-oss-20b,retrieved,fulbright-degree,other,GRE General is required for all applicants.,MISSED
+gpt-oss-20b,retrieved,fulbright-degree,other,MBA and Public Policy/Administration applicants require 2 years of work experience in the relevant field.,MISSED
+gpt-oss-20b,retrieved,fulbright-degree,nationality,Pakistani citizens only.,nationalities_allowed: gold=['Pakistan'] pred=[]
+gpt-oss-20b,retrieved,fulbright-degree,other,Dual U.S./Pakistan nationals are ineligible.,MISSED
+gpt-oss-20b,retrieved,fulbright-degree,other,"Employees/contractors of the Fulbright organization, the U.S. Department of State, or USAID and their families are ineligible.",MISSED
+gpt-oss-20b,retrieved,fulbright-degree,other,Applicants who have already availed one scholarship award for any Fulbright program are ineligible.,MISSED
+gpt-oss-20b,retrieved,fulbright-degree,other,Persons already studying in the U.S. or on a work/residence/student visa in any country are ineligible.,MISSED
+gpt-oss-20b,retrieved,fulbright-degree,degree_level,"PhD applicants will have a Master's, M.Phil., or a comparable degree (18 years of formal education).",MISSED
+gpt-oss-20b,retrieved,fulbright-degree,years_of_education,PhD applicants must have 18 years of formal education.,MISSED
+gpt-oss-20b,retrieved,hec-azs,degree_field,Applicant must possess the required academic background in the related field of their proposed study/research area,MISSED
+gpt-oss-20b,retrieved,hec-azs,english_test,"For undergraduate programmes, minimum IELTS 5 (TOEFL 40)",english_waiver_medium_of_instruction: gold=None pred=True
+gpt-oss-20b,retrieved,hec-azs,english_test,"For postgraduate programmes, minimum IELTS 5.5 (TOEFL 50)",english_waiver_medium_of_instruction: gold=None pred=True
+gpt-oss-20b,retrieved,hec-azs,other,Nomination criteria based on USAT/HAT test score; final selection will be based on USAT/HAT test score only after fulfillment of above basic eligibility criteria,MISSED
+gpt-oss-20b,retrieved,hec-azs,other,"Applicants applying for professional degrees must confirm accreditation from the respective councils (e.g., PMDC, PEC, PNC, PCATP, PBC, PVMC, PCP)",MISSED
+gpt-oss-20b,retrieved,hec-azs,other,Applicants applying for medical/dental fields must follow updated instructions/public notices issued by the PMDC regarding admissions in foreign institutions,MISSED
+gpt-oss-20b,retrieved,hec-azs,other,"For study in English, the language of the previous education must also be English.",MISSED
 gpt-oss-20b,retrieved,mext-research-guidelines,nationality,Applicants must have the nationality of a country that has diplomatic relations with Japan. An applicant who has Japanese nationality at the time of application is not eligible.,nationalities_excluded: gold=['Japan'] pred=[]
-gpt-oss-20b,retrieved,mext-research-guidelines,age_limit,"Applicants, in principle, must have been born on or after April 2, 1992.",born_on_or_after: gold=1992-04-02 pred=None; age_reference_date: gold=None pred=1992-04-02
-gpt-oss-20b,retrieved,mext-teachers,age_limit,"Applicants must be born on or after April 2, 1991.",age_reference_date: gold=None pred=1991-04-02
+gpt-oss-20b,retrieved,mext-research-guidelines,age_limit,"Applicants, in principle, must have been born on or after April 2, 1992.",born_on_or_after: gold=1992-04-02 pred=None
+gpt-oss-20b,retrieved,mext-research-guidelines,years_of_education,Applicants who have completed 16 years of school education in countries other than Japan.,min_years: gold=16.0 pred=None
+gpt-oss-20b,retrieved,mext-research-guidelines,years_of_education,Applicants who have completed 18 years of school education in countries other than Japan.,min_years: gold=18.0 pred=None
+gpt-oss-20b,retrieved,mext-teachers,age_limit,"Applicants must be born on or after April 2, 1991.",born_on_or_after: gold=1991-04-02 pred=None
 gpt-oss-20b,retrieved,mext-teachers,degree_level,Applicants must be graduates of universities or teacher training schools,MISSED
+gpt-oss-20b,retrieved,mext-teachers,work_experience,"have worked as teachers at primary/secondary educational institutions or teacher training schools (excluding universities) in their home countries for five years or more in total as of October 1, 2026.",min_work_months: gold=60 pred=None
 gpt-oss-20b,retrieved,sh-cs-1530,degree_level,bachelor’s degree in Computer Science or a close equivalent.,required_level: gold=DegreeLevel.BACHELOR pred=None
-gpt-oss-20b,retrieved,sh-cs-1530,english_test,"English proficiency at least B2; examples listed: TOEFL iBT 72 or RPDT 72, Cambridge First Certificate grade B, IELTS 5.5, LanguageCert B2.","english_min_scores: gold={'TOEFL_iBT': 72.0, 'IELTS': 5.5} pred={'TOEFL_iBT': 72.0, 'RPDT': 72.0, 'IELTS': 5.5}; english_min_band: gold={} pred={'IELTS': 5.5}"
+gpt-oss-20b,retrieved,sh-cs-1530,degree_field,bachelor’s degree in Computer Science or a close equivalent.,MISSED
+gpt-oss-20b,retrieved,sh-cs-1530,english_test,"English proficiency at least B2; examples listed: TOEFL iBT 72 or RPDT 72, Cambridge First Certificate grade B, IELTS 5.5, LanguageCert B2.","english_min_scores: gold={'TOEFL_iBT': 72.0, 'IELTS': 5.5} pred={'TOEFL_iBT': 72.0, 'RPDT': 72.0}; english_min_band: gold={} pred={'IELTS': 5.5}; english_waiver_medium_of_instruction: gold=None pred=False"
+gpt-oss-20b,retrieved,sh-cs-1530,other,"At least 60 credits in relevant areas: mathematical/natural sciences (15), computer science fundamentals (15), information technology fundamentals (30).",MISSED
+gpt-oss-20b,retrieved,sh-cs-1530,other,applicants with fewer than 30 credits are not eligible.,MISSED
 gpt-oss-20b,retrieved,sh-cs-1530,other,Required documents: BSc degree and full transcripts (notarized English translations); course syllabi may be requested; passport copy; medical certificate no older than one month; CV up to two pages.,MISSED
 gpt-oss-20b,retrieved,sh-cs-1530,other,oral interview (20),MISSED
-gpt-oss-20b,retrieved,sh-cs-2720,degree_level,bachelor’s studies completed,required_level: gold=DegreeLevel.BACHELOR pred=None; final_year_allowed: gold=True pred=None
-gpt-oss-20b,retrieved,sh-cs-2720,min_grade,Degree and transcript must show at least 70% overall.,grade_rule: gold=GradeRule.NOT_STATED pred=GradeRule.PERCENTAGE_THRESHOLD
-gpt-oss-20b,retrieved,sh-cs-2720,english_test,"English proof: accepted options listed include IELTS/IELTS Online 5.5, Cambridge B2 First (FCE) 160, TOEFL iBT/Home Edition 72, Trinity ISE II, TOEIC component minimums, Pearson PTE 50, Duolingo English Test 100, or a medium-of-instruction certificate if the entire programme was taught in English.","english_min_scores: gold={'IELTS': 5.5, 'Cambridge_FCE': 160.0, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0} pred={'IELTS': 5.5, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0}; english_min_band: gold={} pred={'IELTS': 5.5}"
+gpt-oss-20b,retrieved,sh-cs-2720,degree_level,bachelor’s studies completed,MISSED
+gpt-oss-20b,retrieved,sh-cs-2720,min_grade,Degree and transcript must show at least 70% overall.,grade_min_value: gold=70.0 pred=None; grade_scale: gold=GradeScale.PERCENTAGE pred=None; grade_rule: gold=GradeRule.NOT_STATED pred=None
+gpt-oss-20b,retrieved,sh-cs-2720,english_test,"English proof: accepted options listed include IELTS/IELTS Online 5.5, Cambridge B2 First (FCE) 160, TOEFL iBT/Home Edition 72, Trinity ISE II, TOEIC component minimums, Pearson PTE 50, Duolingo English Test 100, or a medium-of-instruction certificate if the entire programme was taught in English.","english_min_scores: gold={'IELTS': 5.5, 'Cambridge_FCE': 160.0, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0} pred={}; english_waiver_medium_of_instruction: gold=True pred=None"
+gpt-oss-20b,retrieved,sh-cs-2720,other,Motivation letter required.,MISSED
 gpt-oss-20b,retrieved,sh-cs-2720,other,Online written/oral computer-engineering test in English.,MISSED
+gpt-oss-20b,retrieved,sh-cs-elte,other,at least 60 ECTS in CS/math-related subjects,MISSED
 gpt-oss-20b,retrieved,sh-cs-elte,english_test,"English B2, oral and written; certificate is preferred but not required.",english_waiver_medium_of_instruction: gold=None pred=False
+gpt-oss-20b,retrieved,sh-cs-elte,other,Motivation letter required.,MISSED
 gpt-oss-20b,retrieved,sh-cs-elte,other,Online entrance exam including programming task.,MISSED
-gpt-oss-20b,retrieved,sh-cs-ukraine,english_test,"English at B2; listed examples: TOEFL iBT 72 or RPDT 72, Cambridge First Certificate grade B, IELTS 5.5, LanguageCert B2.","english_min_scores: gold={'TOEFL_iBT': 72.0, 'IELTS': 5.5} pred={'TOEFL_iBT': 72.0, 'RPDT': 72.0}; english_min_band: gold={} pred={'IELTS': 5.5}; english_waiver_medium_of_instruction: gold=None pred=False"
+gpt-oss-20b,retrieved,sh-cs-ukraine,english_test,"English at B2; listed examples: TOEFL iBT 72 or RPDT 72, Cambridge First Certificate grade B, IELTS 5.5, LanguageCert B2.","english_min_scores: gold={'TOEFL_iBT': 72.0, 'IELTS': 5.5} pred={'TOEFL_iBT': 72.0, 'RPDT': 72.0, 'IELTS': 5.5}; english_min_band: gold={} pred={'B2': 1.0}; english_waiver_medium_of_instruction: gold=None pred=False"
+gpt-oss-20b,retrieved,sh-cs-ukraine,other,"Required documents: degree, full transcripts (notarized English translations), passport, medical certificate within one month, CV max 2 pages; syllabi may be requested. Recommendation letters optional.",MISSED
+gpt-oss-20b,retrieved,sh-cs-ukraine,other,Motivation letter required.,MISSED
+gpt-oss-20b,retrieved,sh-cs-ukraine,other,"Maximum 100 points: diploma (20), relevant course grades (50), oral Skype interview (20), extras (10). Minimum 50 points.",MISSED
 gpt-oss-20b,retrieved,sh-cse-budapest,min_grade,Overall result of at least 70% in bachelor’s degree,grade_rule: gold=GradeRule.NOT_STATED pred=GradeRule.PERCENTAGE_THRESHOLD
-gpt-oss-20b,retrieved,sh-cse-budapest,english_test,"English proof via IELTS 5.5, Cambridge B2 First 160, TOEFL iBT 72, Trinity ISE II, TOEIC Listening 400/Reading 385/Speaking 160/Writing 150, Pearson PTE 50, Duolingo 100, or MOI certificate","english_min_scores: gold={'IELTS': 5.5, 'Cambridge': 160.0, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0} pred={'IELTS': 5.5, 'Cambridge B2 First': 160.0, 'TOEFL iBT': 72.0, 'TOEIC Listening': 400.0, 'TOEIC Reading': 385.0, 'TOEIC Speaking': 160.0, 'TOEIC Writing': 150.0, 'Pearson PTE': 50.0, 'Duolingo': 100.0}"
+gpt-oss-20b,retrieved,sh-cse-budapest,degree_level,Completed bachelor’s degree (Applicants still completing the BSc may apply with transcript and expected graduation date),required_level: gold=DegreeLevel.BACHELOR pred=None; final_year_allowed: gold=True pred=None
+gpt-oss-20b,retrieved,sh-cse-budapest,english_test,"English proof via IELTS 5.5, Cambridge B2 First 160, TOEFL iBT 72, Trinity ISE II, TOEIC Listening 400/Reading 385/Speaking 160/Writing 150, Pearson PTE 50, Duolingo 100, or MOI certificate","english_min_scores: gold={'IELTS': 5.5, 'Cambridge': 160.0, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0} pred={'IELTS': 5.5, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0}; english_min_band: gold={} pred={'IELTS': 5.5}"
+gpt-oss-20b,retrieved,sh-cse-budapest,other,Written/oral online computer-engineering exam in English,MISSED
+gpt-oss-20b,retrieved,sh-cse-ppke,other,Preliminary studies and documents are evaluated.,MISSED
+gpt-oss-20b,retrieved,sh-cse-ppke,other,"Online written test on Moodle; subjects: Physics and Electronics, Mathematics, and Computer Science.",MISSED
+gpt-oss-20b,retrieved,sh-cse-ppke,other,Applicants with the best online-test results proceed to a video interview.,MISSED
 gpt-oss-20b,retrieved,sh-cse-ppke,other,"Required video submission answering why PPKE and Computer Science Engineering MSc, relationship of BSc thesis to the MSc, and future plans.",MISSED
+gpt-oss-20b,retrieved,tb-criteria,min_grade,Minimum academic achievement of 70% for associate and bachelor's degree candidates,grade_min_value: gold=70.0 pred=None; grade_scale: gold=GradeScale.PERCENTAGE pred=None; grade_rule: gold=GradeRule.NOT_STATED pred=None
+gpt-oss-20b,retrieved,tb-criteria,min_grade,Minimum academic achievement of 75% for graduate candidates,grade_min_value: gold=75.0 pred=None; grade_scale: gold=GradeScale.PERCENTAGE pred=None; grade_rule: gold=GradeRule.NOT_STATED pred=None
+gpt-oss-20b,retrieved,tb-criteria,min_grade,"Minimum academic achievement of 90% for candidates of Health Sciences (Medicine, Dentistry and Pharmacy)",grade_min_value: gold=90.0 pred=None; grade_scale: gold=GradeScale.PERCENTAGE pred=None; grade_rule: gold=GradeRule.NOT_STATED pred=None
+gpt-oss-20b,retrieved,tb-criteria,age_limit,Under 21 years of age for associate and bachelor's degree programmes,max_age: gold=20 pred=None
+gpt-oss-20b,retrieved,tb-criteria,age_limit,Being under the age of 30 for master’s programs,max_age: gold=29 pred=None
+gpt-oss-20b,retrieved,tb-criteria,age_limit,Being under the age of 35 for PhD programs,max_age: gold=34 pred=None
+gpt-oss-20b,retrieved,tb-criteria,age_limit,Being under the age of 50 for Research Scholarship,max_age: gold=49 pred=None
+gpt-oss-20b,retrieved,tb-criteria,nationality,"Citizens of all countries are eligible, except Turkish citizens and those who have lost Turkish citizenship",nationalities_excluded: gold=['Turkey'] pred=[]
+gpt-oss-20b,retrieved,tb-criteria,degree_level,Graduates or those who will graduate at the end of the current academic year (before August),MISSED
+gpt-oss-20b,full,chevening-eligibility,other,Be resident in an ODA‑eligible country if applying for an award from an ODA‑eligible country,MISSED
+gpt-oss-20b,full,chevening-eligibility,other,Commit to returning to your home country for at least two years after the scholarship ends,MISSED
+gpt-oss-20b,full,chevening-eligibility,work_experience,"Have at least two years’ work experience acquired after completing your undergraduate degree, equivalent to 2,800 hours",min_work_months: gold=24 pred=None
+gpt-oss-20b,full,chevening-eligibility,degree_level,Hold an undergraduate degree that qualifies you for a UK master’s programme,required_level: gold=DegreeLevel.BACHELOR pred=None; final_year_allowed: gold=False pred=None
+gpt-oss-20b,full,chevening-eligibility,other,Must have finished your undergraduate studies at least two years before the application deadline,MISSED
+gpt-oss-20b,full,daad-epos-goettingen,other,Interview process: shortlisted candidates will be invited to a virtual interview of about 15 minutes,MISSED
 gpt-oss-20b,full,em-bdma,degree_level,Applicants must hold a degree allowing them to successfully pursue a master’s degree in Data Science.,MISSED
 gpt-oss-20b,full,em-cosi,degree_level,A bachelor’s degree from an accredited institution,required_level: gold=DegreeLevel.BACHELOR pred=None
+gpt-oss-20b,full,em-cosi,other,Applicants must have completed at least 5 ECTS University level course on any programming language,MISSED
 gpt-oss-20b,full,em-cosi,other,at least 5 ECTS in mathematics,MISSED
-gpt-oss-20b,full,em-cosi,english_test,"A TOEFL-test with a minimum score of 90 points, An IELTS-test with a minimum score of band 6.5, A Pearson’s language test with a score of at least 62 points, A Cambridge Advance Language test, Documentation that they meet the level B2 within the CEFR","english_min_scores: gold={'TOEFL_iBT': 90.0, 'IELTS': 6.5, 'PTE': 62.0} pred={'TOEFL_iBT': 90.0, 'IELTS': 6.5, 'Pearson': 62.0}; english_min_band: gold={} pred={'IELTS': 6.0}; english_waiver_medium_of_instruction: gold=None pred=False"
-gpt-oss-20b,full,em-cybersure,degree_level,Applicants should hold a bachelor degree awarded by a university or a higher education institution.,required_level: gold=DegreeLevel.BACHELOR pred=None; final_year_allowed: gold=True pred=None
+gpt-oss-20b,full,em-cosi,english_test,"A TOEFL-test with a minimum score of 90 points, An IELTS-test with a minimum score of band 6.5, A Pearson’s language test with a score of at least 62 points, A Cambridge Advance Language test, Documentation that they meet the level B2 within the CEFR","english_min_scores: gold={'TOEFL_iBT': 90.0, 'IELTS': 6.5, 'PTE': 62.0} pred={'TOEFL_iBT': 90.0, 'IELTS': 6.5, 'Pearson': 62.0}; english_min_band: gold={} pred={'CEFR_B2': 1.0}; english_waiver_medium_of_instruction: gold=None pred=False"
+gpt-oss-20b,full,em-cybersure,degree_level,Applicants should hold a bachelor degree awarded by a university or a higher education institution.,final_year_allowed: gold=True pred=None
 gpt-oss-20b,full,em-cybersure,min_credits,The scope of a relevant degree awarded by a higher education institution must be equivalent to 180 ECTS credits or at least three years of full-time study.,MISSED
-gpt-oss-20b,full,em-cybersure,years_of_education,The scope of a relevant degree awarded by a higher education institution must be equivalent to 180 ECTS credits or at least three years of full-time study.,min_years: gold=15.0 pred=None
-gpt-oss-20b,full,em-cybersure,english_test,"The accepted language tests and their minimum score requirements include IELTS 6.5 with writing 6.0, TOEFL iBT 92 with writing 22 (for exams completed before 21.1.2026), TOEFL iBT 4.5 (for exams taken on or after 21.1.2026), C1 Advanced (A, B, or C), and C2 Proficiency (A, B, C or C1).","english_min_scores: gold={'IELTS': 6.5, 'TOEFL_iBT': 92.0, 'C1_Advanced': 1.0, 'C2_Proficiency': 1.0} pred={}; english_min_band: gold={'IELTS': 6.0} pred={}; english_waiver_medium_of_instruction: gold=True pred=None"
-gpt-oss-20b,full,em-cybersure,min_grade,Strong academic record with minimum GPA requirements,MISSED
+gpt-oss-20b,full,em-cybersure,years_of_education,The scope of a relevant degree awarded by a higher education institution must be equivalent to 180 ECTS credits or at least three years of full-time study.,min_years: gold=15.0 pred=3.0
+gpt-oss-20b,full,em-cybersure,english_test,"The accepted language tests and their minimum score requirements include IELTS 6.5 with writing 6.0, TOEFL iBT 92 with writing 22 (for exams completed before 21.1.2026), TOEFL iBT 4.5 (for exams taken on or after 21.1.2026), C1 Advanced (A, B, or C), and C2 Proficiency (A, B, C or C1).","english_min_scores: gold={'IELTS': 6.5, 'TOEFL_iBT': 92.0, 'C1_Advanced': 1.0, 'C2_Proficiency': 1.0} pred={'TOEFL_iBT': 92.0, 'IELTS': 6.5}; english_waiver_medium_of_instruction: gold=True pred=False"
+gpt-oss-20b,full,em-cybersure,min_grade,Strong academic record with minimum GPA requirements,grade_scale: gold=None pred=GradeScale.OTHER
 gpt-oss-20b,full,em-cybersure,other,Clear statement of purpose demonstrating interest in cybersecurity,MISSED
 gpt-oss-20b,full,em-cybersure,other,Two academic or professional recommendation letters,MISSED
 gpt-oss-20b,full,em-cyberus,degree_level,Copy of a nationally-recognised bachelor's degree (corresponding to at least 180 ECTS) or a master's degree (corresponding to at least 240 ECTS) with a major in computer science or computer engineering.,required_level: gold=DegreeLevel.BACHELOR pred=None
-gpt-oss-20b,full,em-cyberus,min_credits,bachelor's degree corresponding to at least 180 ECTS,min_ects: gold=180.0 pred=None
+gpt-oss-20b,full,em-cyberus,min_credits,bachelor's degree corresponding to at least 180 ECTS,MISSED
+gpt-oss-20b,full,em-cyberus,degree_field,major in computer science or computer engineering,MISSED
 gpt-oss-20b,full,em-cyberus,work_experience,bachelor and 3 years of experience or master in a related field,min_work_months: gold=36 pred=None
 gpt-oss-20b,full,em-cyberus,work_experience,exceptional five-years' professional experience minimum,MISSED
 gpt-oss-20b,full,em-cyberus,english_test,"Proof of proficiency in English measured by international tests: Cambridge General English FCE, IELTS (Academic) 5.5, TOEFL (paper based) 570, TOEFL (computer based) 230, TOEFL (internet based) 72.","english_min_scores: gold={'IELTS': 5.5, 'TOEFL_pBT': 570.0, 'TOEFL_cBT': 230.0, 'TOEFL_iBT': 72.0} pred={}"
+gpt-oss-20b,full,em-cyberus,other,Students who are invited to an interview should upload the following documents on the platform before the deadline given in the notification letter.,MISSED
+gpt-oss-20b,full,em-cyberus,other,Two (minimum) or three (maximum) letters from referees on official headed paper.,MISSED
+gpt-oss-20b,full,em-ifros,min_credits,Admission criteria will be based on outstanding achievement during the applicant’s first degree (180 ECTS),min_ects: gold=180.0 pred=None
 gpt-oss-20b,full,em-ifros,other,personal motivation letter and letters of recommendation,MISSED
-gpt-oss-20b,full,em-jemaro,degree_level,"Non-European or European students who already hold a first university degree with 180 ECTS, after at least three years of university studies (at the bachelor of Science level)",final_year_allowed: gold=None pred=False
 gpt-oss-20b,full,em-jemaro,years_of_education,after at least three years of university studies,min_years: gold=15.0 pred=3.0
-gpt-oss-20b,full,mext-teachers,age_limit,"Applicants must be born on or after April 2, 1991.",age_reference_date: gold=None pred=1991-04-02
+gpt-oss-20b,full,em-jemaro,english_test,"Applicants must write and read fluently in English, proof of English proficiency is requested at the application stage.",english_waiver_medium_of_instruction: gold=None pred=False
+gpt-oss-20b,full,fulbright-degree,degree_level,"Eligible Master's applicants will have a four‑year Bachelor's degree or a Bachelor's and Master's combination (16 years of formal education) and PhD applicants will have Master's, M.Phil., or a comparable degree (18 years of formal education) from an accredited university.",required_level: gold=DegreeLevel.BACHELOR pred=None
+gpt-oss-20b,full,fulbright-degree,years_of_education,Master's applicants must have 16 years of formal education; PhD applicants must have 18 years of formal education.,MISSED
+gpt-oss-20b,full,fulbright-degree,other,GRE General is required for all applicants.,MISSED
+gpt-oss-20b,full,fulbright-degree,other,MBA and Public Policy/Administration applicants require 2 years of work experience in the relevant field.,MISSED
+gpt-oss-20b,full,fulbright-degree,other,Dual U.S./Pakistan nationals are ineligible.,MISSED
+gpt-oss-20b,full,fulbright-degree,other,"Employees/contractors of the Fulbright organization, the U.S. Department of State, or USAID and their families are ineligible.",MISSED
+gpt-oss-20b,full,fulbright-degree,other,Applicants who have already availed one scholarship award for any Fulbright program are ineligible.,MISSED
+gpt-oss-20b,full,fulbright-degree,other,Persons already studying in the U.S. or on a work/residence/student visa in any country are ineligible.,MISSED
+gpt-oss-20b,full,fulbright-degree,degree_level,"PhD applicants will have a Master's, M.Phil., or a comparable degree (18 years of formal education).",MISSED
+gpt-oss-20b,full,fulbright-degree,years_of_education,PhD applicants must have 18 years of formal education.,MISSED
+gpt-oss-20b,full,hec-azs,degree_field,Applicant must possess the required academic background in the related field of their proposed study/research area,MISSED
+gpt-oss-20b,full,hec-azs,english_test,"For undergraduate programmes, minimum IELTS 5 (TOEFL 40)",english_waiver_medium_of_instruction: gold=None pred=True
+gpt-oss-20b,full,hec-azs,english_test,"For postgraduate programmes, minimum IELTS 5.5 (TOEFL 50)",english_waiver_medium_of_instruction: gold=None pred=True
+gpt-oss-20b,full,hec-azs,other,Nomination criteria based on USAT/HAT test score; final selection will be based on USAT/HAT test score only after fulfillment of above basic eligibility criteria,MISSED
+gpt-oss-20b,full,hec-azs,other,"Applicants applying for professional degrees must confirm accreditation from the respective councils (e.g., PMDC, PEC, PNC, PCATP, PBC, PVMC, PCP)",MISSED
+gpt-oss-20b,full,hec-azs,other,Applicants applying for medical/dental fields must follow updated instructions/public notices issued by the PMDC regarding admissions in foreign institutions,MISSED
+gpt-oss-20b,full,hec-azs,other,"For study in English, the language of the previous education must also be English.",MISSED
+gpt-oss-20b,full,mext-research-guidelines,nationality,Applicants must have the nationality of a country that has diplomatic relations with Japan. An applicant who has Japanese nationality at the time of application is not eligible.,nationalities_excluded: gold=['Japan'] pred=[]
+gpt-oss-20b,full,mext-research-guidelines,age_limit,"Applicants, in principle, must have been born on or after April 2, 1992.",born_on_or_after: gold=1992-04-02 pred=None
+gpt-oss-20b,full,mext-research-guidelines,years_of_education,Applicants who have completed 16 years of school education in countries other than Japan.,min_years: gold=16.0 pred=None
+gpt-oss-20b,full,mext-research-guidelines,years_of_education,Applicants who have completed 18 years of school education in countries other than Japan.,min_years: gold=18.0 pred=None
+gpt-oss-20b,full,mext-teachers,age_limit,"Applicants must be born on or after April 2, 1991.",born_on_or_after: gold=1991-04-02 pred=None
 gpt-oss-20b,full,mext-teachers,degree_level,Applicants must be graduates of universities or teacher training schools,MISSED
+gpt-oss-20b,full,mext-teachers,work_experience,"have worked as teachers at primary/secondary educational institutions or teacher training schools (excluding universities) in their home countries for five years or more in total as of October 1, 2026.",min_work_months: gold=60 pred=None
 gpt-oss-20b,full,sh-cs-1530,degree_level,bachelor’s degree in Computer Science or a close equivalent.,required_level: gold=DegreeLevel.BACHELOR pred=None
-gpt-oss-20b,full,sh-cs-1530,english_test,"English proficiency at least B2; examples listed: TOEFL iBT 72 or RPDT 72, Cambridge First Certificate grade B, IELTS 5.5, LanguageCert B2.","english_min_scores: gold={'TOEFL_iBT': 72.0, 'IELTS': 5.5} pred={'TOEFL_iBT': 72.0, 'RPDT': 72.0, 'IELTS': 5.5}; english_min_band: gold={} pred={'IELTS': 5.5}"
+gpt-oss-20b,full,sh-cs-1530,degree_field,bachelor’s degree in Computer Science or a close equivalent.,MISSED
+gpt-oss-20b,full,sh-cs-1530,english_test,"English proficiency at least B2; examples listed: TOEFL iBT 72 or RPDT 72, Cambridge First Certificate grade B, IELTS 5.5, LanguageCert B2.","english_min_scores: gold={'TOEFL_iBT': 72.0, 'IELTS': 5.5} pred={'TOEFL_iBT': 72.0, 'RPDT': 72.0}; english_min_band: gold={} pred={'IELTS': 5.5}; english_waiver_medium_of_instruction: gold=None pred=False"
+gpt-oss-20b,full,sh-cs-1530,other,"At least 60 credits in relevant areas: mathematical/natural sciences (15), computer science fundamentals (15), information technology fundamentals (30).",MISSED
+gpt-oss-20b,full,sh-cs-1530,other,applicants with fewer than 30 credits are not eligible.,MISSED
 gpt-oss-20b,full,sh-cs-1530,other,Required documents: BSc degree and full transcripts (notarized English translations); course syllabi may be requested; passport copy; medical certificate no older than one month; CV up to two pages.,MISSED
 gpt-oss-20b,full,sh-cs-1530,other,oral interview (20),MISSED
-gpt-oss-20b,full,sh-cs-2720,degree_level,bachelor’s studies completed,required_level: gold=DegreeLevel.BACHELOR pred=None; final_year_allowed: gold=True pred=None
-gpt-oss-20b,full,sh-cs-2720,min_grade,Degree and transcript must show at least 70% overall.,grade_rule: gold=GradeRule.NOT_STATED pred=GradeRule.PERCENTAGE_THRESHOLD
-gpt-oss-20b,full,sh-cs-2720,english_test,"English proof: accepted options listed include IELTS/IELTS Online 5.5, Cambridge B2 First (FCE) 160, TOEFL iBT/Home Edition 72, Trinity ISE II, TOEIC component minimums, Pearson PTE 50, Duolingo English Test 100, or a medium-of-instruction certificate if the entire programme was taught in English.","english_min_scores: gold={'IELTS': 5.5, 'Cambridge_FCE': 160.0, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0} pred={'IELTS': 5.5, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0}; english_min_band: gold={} pred={'IELTS': 5.5}"
+gpt-oss-20b,full,sh-cs-2720,degree_level,bachelor’s studies completed,MISSED
+gpt-oss-20b,full,sh-cs-2720,min_grade,Degree and transcript must show at least 70% overall.,grade_min_value: gold=70.0 pred=None; grade_scale: gold=GradeScale.PERCENTAGE pred=None; grade_rule: gold=GradeRule.NOT_STATED pred=None
+gpt-oss-20b,full,sh-cs-2720,english_test,"English proof: accepted options listed include IELTS/IELTS Online 5.5, Cambridge B2 First (FCE) 160, TOEFL iBT/Home Edition 72, Trinity ISE II, TOEIC component minimums, Pearson PTE 50, Duolingo English Test 100, or a medium-of-instruction certificate if the entire programme was taught in English.","english_min_scores: gold={'IELTS': 5.5, 'Cambridge_FCE': 160.0, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0} pred={}; english_waiver_medium_of_instruction: gold=True pred=None"
+gpt-oss-20b,full,sh-cs-2720,other,Motivation letter required.,MISSED
 gpt-oss-20b,full,sh-cs-2720,other,Online written/oral computer-engineering test in English.,MISSED
+gpt-oss-20b,full,sh-cs-elte,other,at least 60 ECTS in CS/math-related subjects,MISSED
 gpt-oss-20b,full,sh-cs-elte,english_test,"English B2, oral and written; certificate is preferred but not required.",english_waiver_medium_of_instruction: gold=None pred=False
+gpt-oss-20b,full,sh-cs-elte,other,Motivation letter required.,MISSED
 gpt-oss-20b,full,sh-cs-elte,other,Online entrance exam including programming task.,MISSED
-gpt-oss-20b,full,sh-cs-ukraine,english_test,"English at B2; listed examples: TOEFL iBT 72 or RPDT 72, Cambridge First Certificate grade B, IELTS 5.5, LanguageCert B2.","english_min_scores: gold={'TOEFL_iBT': 72.0, 'IELTS': 5.5} pred={'TOEFL_iBT': 72.0, 'RPDT': 72.0}; english_min_band: gold={} pred={'IELTS': 5.5}; english_waiver_medium_of_instruction: gold=None pred=False"
+gpt-oss-20b,full,sh-cs-ukraine,english_test,"English at B2; listed examples: TOEFL iBT 72 or RPDT 72, Cambridge First Certificate grade B, IELTS 5.5, LanguageCert B2.","english_min_scores: gold={'TOEFL_iBT': 72.0, 'IELTS': 5.5} pred={'TOEFL_iBT': 72.0, 'RPDT': 72.0, 'IELTS': 5.5}; english_min_band: gold={} pred={'B2': 1.0}; english_waiver_medium_of_instruction: gold=None pred=False"
+gpt-oss-20b,full,sh-cs-ukraine,other,"Required documents: degree, full transcripts (notarized English translations), passport, medical certificate within one month, CV max 2 pages; syllabi may be requested. Recommendation letters optional.",MISSED
+gpt-oss-20b,full,sh-cs-ukraine,other,Motivation letter required.,MISSED
+gpt-oss-20b,full,sh-cs-ukraine,other,"Maximum 100 points: diploma (20), relevant course grades (50), oral Skype interview (20), extras (10). Minimum 50 points.",MISSED
 gpt-oss-20b,full,sh-cse-budapest,min_grade,Overall result of at least 70% in bachelor’s degree,grade_rule: gold=GradeRule.NOT_STATED pred=GradeRule.PERCENTAGE_THRESHOLD
-gpt-oss-20b,full,sh-cse-budapest,english_test,"English proof via IELTS 5.5, Cambridge B2 First 160, TOEFL iBT 72, Trinity ISE II, TOEIC Listening 400/Reading 385/Speaking 160/Writing 150, Pearson PTE 50, Duolingo 100, or MOI certificate","english_min_scores: gold={'IELTS': 5.5, 'Cambridge': 160.0, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0} pred={'IELTS': 5.5, 'Cambridge B2 First': 160.0, 'TOEFL iBT': 72.0, 'TOEIC Listening': 400.0, 'TOEIC Reading': 385.0, 'TOEIC Speaking': 160.0, 'TOEIC Writing': 150.0, 'Pearson PTE': 50.0, 'Duolingo': 100.0}"
+gpt-oss-20b,full,sh-cse-budapest,degree_level,Completed bachelor’s degree (Applicants still completing the BSc may apply with transcript and expected graduation date),required_level: gold=DegreeLevel.BACHELOR pred=None; final_year_allowed: gold=True pred=None
+gpt-oss-20b,full,sh-cse-budapest,english_test,"English proof via IELTS 5.5, Cambridge B2 First 160, TOEFL iBT 72, Trinity ISE II, TOEIC Listening 400/Reading 385/Speaking 160/Writing 150, Pearson PTE 50, Duolingo 100, or MOI certificate","english_min_scores: gold={'IELTS': 5.5, 'Cambridge': 160.0, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0} pred={'IELTS': 5.5, 'TOEFL_iBT': 72.0, 'Pearson_PTE': 50.0, 'Duolingo': 100.0}; english_min_band: gold={} pred={'IELTS': 5.5}"
+gpt-oss-20b,full,sh-cse-budapest,other,Written/oral online computer-engineering exam in English,MISSED
+gpt-oss-20b,full,sh-cse-ppke,other,Preliminary studies and documents are evaluated.,MISSED
+gpt-oss-20b,full,sh-cse-ppke,other,"Online written test on Moodle; subjects: Physics and Electronics, Mathematics, and Computer Science.",MISSED
+gpt-oss-20b,full,sh-cse-ppke,other,Applicants with the best online-test results proceed to a video interview.,MISSED
 gpt-oss-20b,full,sh-cse-ppke,other,"Required video submission answering why PPKE and Computer Science Engineering MSc, relationship of BSc thesis to the MSc, and future plans.",MISSED
+gpt-oss-20b,full,tb-criteria,min_grade,Minimum academic achievement of 70% for associate and bachelor's degree candidates,grade_min_value: gold=70.0 pred=None; grade_scale: gold=GradeScale.PERCENTAGE pred=None; grade_rule: gold=GradeRule.NOT_STATED pred=None
+gpt-oss-20b,full,tb-criteria,min_grade,Minimum academic achievement of 75% for graduate candidates,grade_min_value: gold=75.0 pred=None; grade_scale: gold=GradeScale.PERCENTAGE pred=None; grade_rule: gold=GradeRule.NOT_STATED pred=None
+gpt-oss-20b,full,tb-criteria,min_grade,"Minimum academic achievement of 90% for candidates of Health Sciences (Medicine, Dentistry and Pharmacy)",grade_min_value: gold=90.0 pred=None; grade_scale: gold=GradeScale.PERCENTAGE pred=None; grade_rule: gold=GradeRule.NOT_STATED pred=None
+gpt-oss-20b,full,tb-criteria,age_limit,Under 21 years of age for associate and bachelor's degree programmes,max_age: gold=20 pred=None
+gpt-oss-20b,full,tb-criteria,age_limit,Being under the age of 30 for master’s programs,max_age: gold=29 pred=None
+gpt-oss-20b,full,tb-criteria,age_limit,Being under the age of 35 for PhD programs,max_age: gold=34 pred=None
+gpt-oss-20b,full,tb-criteria,age_limit,Being under the age of 50 for Research Scholarship,max_age: gold=49 pred=None
+gpt-oss-20b,full,tb-criteria,nationality,"Citizens of all countries are eligible, except Turkish citizens and those who have lost Turkish citizenship",nationalities_excluded: gold=['Turkey'] pred=[]
+gpt-oss-20b,full,tb-criteria,degree_level,Graduates or those who will graduate at the end of the current academic year (before August),MISSED

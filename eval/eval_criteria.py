@@ -29,6 +29,7 @@ KEY_FIELDS = {
     "nationality": ["nationalities_allowed", "nationalities_excluded"],
     "english_test": ["english_min_scores", "english_min_band", "english_waiver_medium_of_instruction"],
     "work_experience": ["min_work_months"], "deadline": ["deadline"], "other": [],
+    "document": [], "admission": [],   # listed for manual checking: only the type and handling are compared
 }
 
 
