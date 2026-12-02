@@ -3,6 +3,7 @@
   python scripts/criteria_gold.py draft --model gemini-flash   # LLM draft -> data/labels/criteria_draft.csv
   (annotators correct EVERY row in the CSV, add missing criteria, delete wrong ones,
    and set checked_by to their name; corrections are logged by comparing with the draft)
+  python scripts/criteria_gold.py draft --programmes chevening-eligibility tb-criteria   # add programmes later
   python scripts/criteria_gold.py build                       # CSV -> data/labels/criteria_gold.jsonl
   python scripts/criteria_gold.py corrections                 # how often the draft was wrong
 
@@ -48,13 +49,31 @@ def to_row(pid: str, c: Criterion) -> dict:
     return row
 
 
-def draft(model: str, limit: int | None):
+def draft(model: str, limit: int | None, only: list[str] | None = None):
+    """With --programmes, drafts only those programmes and APPENDS their rows to both the
+    draft and the checked CSV, so criteria already checked are never overwritten."""
     from scholarfit.pipelines.criteria import extract_criteria
     rows = []
-    for prog in load_programmes()[:limit]:
+    progs = load_programmes()
+    if only:
+        known = {p.programme_id for p in progs}
+        missing = [x for x in only if x not in known]
+        if missing:
+            raise SystemExit(f"unknown programme ids: {missing}")
+        done = {r["programme_id"] for r in csv.DictReader(EDITED.open(encoding="utf-8"))} if EDITED.exists() else set()
+        if done & set(only):
+            raise SystemExit(f"already in {EDITED.name}: {sorted(done & set(only))}")
+        progs = [p for p in progs if p.programme_id in only]
+    for prog in progs[:limit]:
         crits, _ = extract_criteria(prog, model)
         rows += [to_row(prog.programme_id, c) for c in crits]
         print(f"{prog.programme_id}: {len(crits)} criteria")
+    if only:
+        for path in (DRAFT, EDITED):
+            with path.open("a", newline="", encoding="utf-8") as f:
+                csv.DictWriter(f, fieldnames=COLS).writerows(rows)
+        print(f"appended {len(rows)} draft rows to {DRAFT.name} and {EDITED.name}; check every new row in {EDITED.name}")
+        return
     with DRAFT.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
         w.writeheader()
@@ -107,5 +126,6 @@ if __name__ == "__main__":
     ap.add_argument("cmd", choices=["draft", "build", "corrections"])
     ap.add_argument("--model", default="gemini-flash")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--programmes", nargs="+", help="draft only these programme ids and append them")
     a = ap.parse_args()
-    {"draft": lambda: draft(a.model, a.limit), "build": build, "corrections": corrections}[a.cmd]()
+    {"draft": lambda: draft(a.model, a.limit, a.programmes), "build": build, "corrections": corrections}[a.cmd]()
