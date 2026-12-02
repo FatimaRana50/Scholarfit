@@ -1,5 +1,5 @@
 model,context,programmes,gold_criteria,recall,precision,criterion_accuracy,handling_accuracy,grade_rule_accuracy,citation_supported,p50_latency_s,p95_latency_s,mean_cost_usd
-gemini-flash-lite,retrieved,19,126,0.6349,0.5031,0.5397,0.9,1.0,0.9937,0.02,0.04,0.0
-gemini-flash-lite,full,19,126,0.6508,0.5,0.5556,0.9024,1.0,0.9939,0.01,10.1,0.0
-gpt-oss-20b,retrieved,19,126,0.6349,0.5063,0.3095,0.875,0.1667,0.9747,0.02,0.04,0.0
-gpt-oss-20b,full,19,126,0.5952,0.4747,0.2778,0.8933,0.1667,0.9557,0.01,126.06,0.0
+gemini-flash-lite,retrieved,19,126,0.8571,0.6792,0.8095,0.8148,1.0,0.9937,0.01,0.02,0.0
+gemini-flash-lite,full,19,126,0.8651,0.6646,0.8175,0.8257,1.0,0.9939,0.01,0.02,0.0
+gpt-oss-20b,retrieved,19,126,0.7937,0.6329,0.5,0.76,0.1667,0.9747,0.01,0.02,0.0
+gpt-oss-20b,full,19,126,0.7778,0.6203,0.4921,0.7551,0.1667,0.9557,0.01,0.03,0.0

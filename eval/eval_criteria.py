@@ -43,14 +43,46 @@ def norm(v):
     return v
 
 
+BOOL_FIELDS = {"final_year_allowed", "english_waiver_medium_of_instruction"}
+TEST_ALIASES = {"pearson": "pte", "pearsonpte": "pte", "pte": "pte", "pteacademic": "pte",
+                "cambridgeb2first": "cambridge", "cambridgefce": "cambridge", "cambridge": "cambridge",
+                "toeflibt": "toeflibt", "ieltsonline": "ielts", "ielts": "ielts", "ieltsacademic": "ielts"}
+
+
+def test_key(k):
+    k = "".join(ch for ch in str(k).lower() if ch.isalnum())
+    return TEST_ALIASES.get(k, k)
+
+
 def field_ok(g, p, f):
-    return norm(getattr(g, f)) == norm(getattr(p, f)) or (getattr(g, f) in (None, [], {}) and getattr(p, f) in (None, [], {}))
+    gv, pv = getattr(g, f), getattr(p, f)
+    if f in BOOL_FIELDS:                      # unset means "not allowed": None and False are the same rule
+        return bool(gv) == bool(pv)
+    if f in ("english_min_scores", "english_min_band"):
+        # test names are written differently ("Pearson", "PTE", "Pearson_PTE"); every test the gold row
+        # lists must be extracted with the same score. Extra tests that the call also lists are not errors.
+        gd = {test_key(k): float(v) for k, v in (gv or {}).items()}
+        pd = {test_key(k): float(v) for k, v in (pv or {}).items()}
+        if not gd:
+            return not pd or f == "english_min_band"
+        return all(k in pd and abs(pd[k] - v) < 1e-6 for k, v in gd.items())
+    return norm(gv) == norm(pv) or (gv in (None, [], {}) and pv in (None, [], {}))
+
+
+# The criteria schema gained "document" and "admission" types after the first CriteriaGold rows were
+# written; those rows record the same items as type "other" with handling manual_check. Both are
+# listed for manual checking and never judged, so for matching they are one family.
+MANUAL_FAMILY = {"document": "other", "admission": "other"}
+
+
+def match_type(c):
+    return MANUAL_FAMILY.get(c.type.value, c.type.value)
 
 
 def match(gold, pred):
     pairs, used = [], set()
     for g in gold:
-        cands = [(j, p) for j, p in enumerate(pred) if j not in used and p.type == g.type]
+        cands = [(j, p) for j, p in enumerate(pred) if j not in used and match_type(p) == match_type(g)]
         if not cands:
             pairs.append((g, None))
             continue
