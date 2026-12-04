@@ -40,6 +40,15 @@ function Field({ label, missing, children, wide }) {
   );
 }
 
+// Keeps the typed text (commas and spaces included) and only parses it into a list, so the
+// student can type "machine learning, robotics" without the input removing commas and spaces.
+function InterestsInput({ value, onChange }) {
+  const [text, setText] = useState(value.join(", "));
+  const parse = t => t.split(",").map(s => s.trim()).filter(Boolean);
+  useEffect(() => { if (parse(text).join("|") !== value.join("|")) setText(value.join(", ")); }, [value.join("|")]);
+  return <input value={text} onChange={e => { setText(e.target.value); onChange(parse(e.target.value)); }} />;
+}
+
 function ProfileEditor({ profile, setProfile }) {
   const set = (k, v) => setProfile({ ...profile, [k]: v });
   const setDeg = (i, k, v) => { const d = [...profile.degrees]; d[i] = { ...d[i], [k]: v }; set("degrees", d); };
@@ -63,7 +72,7 @@ function ProfileEditor({ profile, setProfile }) {
           </select>
         </Field>
         <Field label="Interests (comma separated, used to rank programmes)" wide>
-          <input value={(profile.interests || []).join(", ")} onChange={e => set("interests", e.target.value.split(",").map(s => s.trim()).filter(Boolean))} />
+          <InterestsInput value={profile.interests || []} onChange={v => set("interests", v)} />
         </Field>
       </div>
       <h2 style={{ marginTop: 18 }}>Degrees</h2>
