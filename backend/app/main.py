@@ -50,7 +50,12 @@ async def profile_extract(file: UploadFile = File(...)):
     with tempfile.TemporaryDirectory() as tmpdir:   # the CV is not kept on disk
         path = Path(tmpdir) / f"cv{suffix}"          # closed before reading: Windows cannot reopen an open temp file
         path.write_bytes(data)
-        text = read_cv_text(str(path))
+        try:
+            text = read_cv_text(str(path))
+        except Exception:                            # damaged or password-protected file
+            raise HTTPException(400, "Could not read this file. Save the CV again as PDF, DOCX or TXT and retry.")
+    if len(text.strip()) < 30:                       # scanned PDF (image only) or empty file: never send it to the LLM
+        raise HTTPException(400, "No text found in this CV. If it is a scanned PDF, upload a text PDF, DOCX or TXT version.")
     try:
         prof, _ = extract_profile_llm(text, default_model(), run_tag="app")
     except LLMError as e:
@@ -264,5 +269,7 @@ class Review(BaseModel):
 
 @app.post("/api/curator/review/{cid}", dependencies=[Depends(require_curator)])
 def curator_review(cid: str, r: Review):
+    if not any(p["criterion_id"] == cid for p in store.pending_criteria()):
+        raise HTTPException(404, "No pending criterion with this id")
     store.review_criterion(cid, r.reviewer, r.approve)
     return {"ok": True}

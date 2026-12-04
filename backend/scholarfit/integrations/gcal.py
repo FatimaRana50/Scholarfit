@@ -7,10 +7,11 @@ Put the client id and secret in .env as GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlencode
 
 import requests
@@ -81,8 +82,10 @@ def add_deadline(title: str, deadline: date, url: str | None) -> dict:
 
 def ics(title: str, deadline: date, url: str | None) -> str:
     d0, d1 = deadline.strftime("%Y%m%d"), (deadline + timedelta(days=1)).strftime("%Y%m%d")
+    uid = hashlib.sha1(f"{title}|{d0}".encode("utf-8")).hexdigest()[:16]   # stable across restarts (hash() is not)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")          # DTSTAMP is required by RFC 5545
     return "\r\n".join(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ScholarFit//EN", "BEGIN:VEVENT",
-                        f"UID:{d0}-{abs(hash(title))}@scholarfit", f"DTSTART;VALUE=DATE:{d0}",
+                        f"UID:{d0}-{uid}@scholarfit", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{d0}",
                         f"DTEND;VALUE=DATE:{d1}", f"SUMMARY:Deadline: {title}",
                         f"DESCRIPTION:Check the official call: {url or ''}",
                         "BEGIN:VALARM", "TRIGGER:-P7D", "ACTION:DISPLAY", "DESCRIPTION:Deadline in 7 days", "END:VALARM",
