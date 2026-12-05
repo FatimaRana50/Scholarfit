@@ -1,6 +1,6 @@
 """Measure latency and failure rate of the DEPLOYED system (rubric D7).
 
-    python scripts/measure_latency.py --api https://<user>-scholarfit-api.hf.space --n 10
+    python scripts/measure_latency.py --api https://scholarfit-api-5ikz.onrender.com --n 3
 
 For each of N synthetic CVs (syn051 onwards, which were not used to write prompts) it times:
   1. POST /api/profile/extract  (CV upload -> profile, one LLM call)
@@ -73,7 +73,7 @@ def main():
            "extract_p50_s": pct(t_extract, 50), "extract_p95_s": pct(t_extract, 95),
            "check_p50_s": pct(t_check, 50), "check_p95_s": pct(t_check, 95),
            "check_cached_mean_s": round(statistics.mean(t_cached), 2) if t_cached else None,
-           "cost_usd": 0.0, "note": "free tiers (Gemini API, Hugging Face Spaces CPU basic, Vercel hobby)"}
+           "cost_usd": 0.0, "note": "free tiers (Gemini API, Render free web service, Vercel hobby)"}
     d = ROOT / "runs" / "deployed_latency"
     d.mkdir(parents=True, exist_ok=True)
     (d / "summary.json").write_text(json.dumps(out, indent=1))

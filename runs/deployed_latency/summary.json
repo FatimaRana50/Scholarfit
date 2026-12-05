@@ -1,0 +1,15 @@
+{
+ "api": "https://scholarfit-api-5ikz.onrender.com",
+ "model": "gemini-flash-lite",
+ "programmes": 42,
+ "cvs": 3,
+ "failures": 0,
+ "failure_rate": 0.0,
+ "extract_p50_s": 6.92,
+ "extract_p95_s": 7.32,
+ "check_p50_s": 136.83,
+ "check_p95_s": 164.61,
+ "check_cached_mean_s": 2.63,
+ "cost_usd": 0.0,
+ "note": "free tiers (Gemini API, Render free web service, Vercel hobby)"
+}

@@ -92,11 +92,35 @@ def _cost(cfg: dict, pt: int, ct: int) -> Optional[float]:
     return (pt * pin + ct * pout) / 1_000_000
 
 
-def _log(meta: CallMeta, run_tag: str):
-    RUNS.mkdir(parents=True, exist_ok=True)
-    rec = {"ts": time.time(), "run": run_tag, **{k: v for k, v in meta.__dict__.items()}}
-    with LOG_FILE.open("a") as f:
-        f.write(json.dumps(rec) + "\n")
+def _code_version() -> str:
+    """Git commit of the running code: Render sets RENDER_GIT_COMMIT; locally ask git."""
+    v = os.environ.get("RENDER_GIT_COMMIT") or os.environ.get("GIT_COMMIT")
+    if not v:
+        try:
+            import subprocess
+            v = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
+                               cwd=str(RUNS.parent), timeout=5).stdout.strip()
+        except Exception:  # noqa: BLE001 - logging must never break a call
+            v = ""
+    return (v or "unknown")[:12]
+
+
+CODE_VERSION = _code_version()
+
+
+def _log(meta: CallMeta, run_tag: str, prompt_version: str = ""):
+    """One JSON line per model call: in runs/llm_calls.jsonl and on stdout (the host's log viewer, e.g. Render)."""
+    rec = {"ts": time.time(), "run": run_tag, "code_version": CODE_VERSION, "prompt_version": prompt_version,
+           **{k: v for k, v in meta.__dict__.items()}}
+    line = json.dumps(rec, default=str)
+    try:
+        RUNS.mkdir(parents=True, exist_ok=True)
+        with LOG_FILE.open("a") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
+    if os.environ.get("SCHOLARFIT_LOG_STDOUT", "1") == "1" and not os.environ.get("SCHOLARFIT_MOCK"):
+        print("llm_call " + line, flush=True)
 
 
 def _raw_call(cfg: dict, messages: list[dict], temperature: float, seed: Optional[int]) -> tuple[str, dict]:
@@ -171,13 +195,15 @@ def chat_json(messages: list[dict], schema: Type[T], component: str, model: str,
         key_parts.append(cfg["extra_body"])          # a different reasoning setting must not reuse old answers
     key_src = json.dumps(key_parts, sort_keys=True, default=str)
     key = hashlib.sha256(key_src.encode()).hexdigest()
+    # prompt version = hash of the system prompt (the versioned template), so a log line shows which prompt ran
+    prompt_version = hashlib.sha256(str(messages[0].get("content", "")).encode()).hexdigest()[:10] if messages else ""
     cache_file = CACHE_DIR / f"{key}.json"
     if use_cache and cache_file.exists():
         cached = json.loads(cache_file.read_text(encoding="utf-8"))
         meta.cached = True
         meta.latency_s, meta.prompt_tokens, meta.completion_tokens = cached["latency_s"], cached["pt"], cached["ct"]
         meta.cost_usd = _cost(cfg, meta.prompt_tokens, meta.completion_tokens)
-        _log(meta, run_tag)
+        _log(meta, run_tag, prompt_version)
         return schema.model_validate(cached["obj"]), meta
 
     msgs = [dict(m) for m in messages]
@@ -191,7 +217,7 @@ def chat_json(messages: list[dict], schema: Type[T], component: str, model: str,
         except (LLMError, requests.RequestException) as e:
             meta.ok, meta.error = False, str(e)[:300]
             meta.latency_s = time.perf_counter() - t0
-            _log(meta, run_tag)
+            _log(meta, run_tag, prompt_version)
             raise LLMError(str(e)) from e
         meta.prompt_tokens += int(usage.get("prompt_tokens", 0) or 0)
         meta.completion_tokens += int(usage.get("completion_tokens", 0) or 0)
@@ -209,7 +235,7 @@ def chat_json(messages: list[dict], schema: Type[T], component: str, model: str,
         meta.ok, meta.error = False, f"schema invalid after retry: {str(last_err)[:300]}"
         meta.latency_s = time.perf_counter() - t0
         meta.cost_usd = _cost(cfg, meta.prompt_tokens, meta.completion_tokens)
-        _log(meta, run_tag)
+        _log(meta, run_tag, prompt_version)
         raise LLMError(meta.error)
 
     meta.latency_s = time.perf_counter() - t0
@@ -218,5 +244,5 @@ def chat_json(messages: list[dict], schema: Type[T], component: str, model: str,
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         cache_file.write_text(json.dumps({"obj": obj.model_dump(mode="json"), "latency_s": meta.latency_s,
                                           "pt": meta.prompt_tokens, "ct": meta.completion_tokens}))
-    _log(meta, run_tag)
+    _log(meta, run_tag, prompt_version)
     return obj, meta

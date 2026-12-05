@@ -1,0 +1,316 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% Remove every \todo before submission (search the file for "todo").
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\pmstd}[2]{#1\,{\scriptsize$\pm$#2}}
+
+\begin{document}
+
+\title{Let the Model Read, Let Code Decide:\\Neuro-Symbolic Scholarship Eligibility Checking with Abstention}
+
+\author{\IEEEauthorblockN{Eshaal Malik, Fatima Farrukh, Fatima Shakir}
+\IEEEauthorblockA{Department of Computer Science, National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad, Pakistan}}
+
+\maketitle
+
+\begin{abstract}
+Students applying for international scholarships must check dozens of calls whose eligibility rules are written differently: credit and year equivalences, grade conversions, age limits on reference dates, language-test waivers and track-specific requirements. A wrong ``eligible'' verdict costs a student fees and effort. We compare three ways of using a large language model (LLM) for this task: end-to-end judgement (B1), criterion-level judgement (S1), and a neuro-symbolic pipeline (S2) in which the LLM only extracts criteria into a typed schema with source quotes and deterministic code decides, abstaining when information is missing. We release ScholarElig, 228 double-labelled profile--programme pairs over 42 programmes from 12 scholarship families (Cohen's $\kappa$ 0.85 and 0.73), and CriteriaGold, 127 human-checked gold criteria for 19 programmes. Over three runs with an API model and an open-weight model, S2 on gold criteria matches or exceeds the best end-to-end system on a held-out challenge set (accuracy 0.72 vs.\ 0.71 and 0.72 vs.\ 0.59) with no false-eligible verdict in any run, and its verdicts barely vary across runs. With criteria extracted by the LLM, S2 loses 0.13--0.23 accuracy, which locates the bottleneck in extraction rather than in the rules. Under a prompt injection hidden in the programme page, end-to-end judgement accepted 90--94\% of ineligible applicants while S2 accepted none. Human raters judged S2's semantic decisions correct more often than B1's (88\% vs.\ 68\%).
+\end{abstract}
+
+\begin{IEEEkeywords}
+eligibility checking, neuro-symbolic, large language models, abstention, information extraction, prompt injection
+\end{IEEEkeywords}
+
+\section{Introduction}
+Every year students from Pakistan and similar countries apply to fully funded programmes such as Erasmus Mundus, MEXT, Stipendium Hungaricum, DAAD and the Commonwealth scholarships. Each call states its eligibility rules in its own way: ``a Bachelor's degree of at least 180 ECTS or equivalent'', ``16 years of education'', German grade thresholds that require the modified Bavarian formula, an age limit on a stated reference date, an English test that some applicants may waive, or different requirements for the master's and doctoral tracks. Students check these rules by hand and often misread them, and paid consultants are common.
+
+A tempting solution is to give a CV and a call to an LLM and ask for a verdict. Two kinds of error matter here, and they are not symmetric. A \emph{false-eligible} verdict sends a student into an application that will be rejected; a \emph{false-not-eligible} verdict hides an opportunity. A third outcome, \emph{insufficient information}, is often the correct answer: a CV rarely states every fact a call asks for. LLMs are known to compute dates and conversions unreliably and to answer when they should abstain~\cite{wen2025abstention}.
+
+We study whether moving the decision out of the model helps. In our neuro-symbolic system (S2) the LLM reads: it retrieves eligibility sections and fills a typed, general criteria schema, quoting its source for each criterion. Code decides: a rule engine converts grades only by the rule the funder states, computes ages on the call's reference date, resolves alternatives and track conditions, and returns \emph{insufficient information} whenever a needed fact is missing. The LLM is called again only for semantic criteria such as ``a degree in a related field''. We compare this with end-to-end LLM judgement (B1) and criterion-level LLM judgement on the same extracted criteria (S1), and we run S2 on human gold criteria to separate extraction errors from rule errors.
+
+Our contributions are:
+\begin{enumerate}
+\item \textbf{Data.} ScholarElig, 228 profile--programme pairs labelled independently by two annotators under a written guideline, with a 78-pair challenge set of borderline cases, plus CriteriaGold (127 gold criteria for 19 programmes from 8 families) and 100 synthetic CVs with exact gold profiles.
+\item \textbf{System.} A general eligibility schema with handling modes, track conditions, any-of groups and conditional verdicts, and a rule engine that covers 12 scholarship families without programme-specific code.
+\item \textbf{Controlled comparison.} B1, S1, S2 and S2 on gold criteria, each run three times with an API model and an open-weight model, with paired tests, selective-prediction measures and an error analysis.
+\item \textbf{Robustness and human evaluation.} Prompt injection in CVs and programme pages, noisy and out-of-scope inputs, citation hallucination, and a human rating of generated explanations that also checks the LLM semantic judge.
+\end{enumerate}
+
+\section{Related Work}
+\textbf{LLM eligibility matching.} The closest work matches patients to clinical trials. TrialGPT predicts criterion-level eligibility with explanations and reached 87.3\% criterion-level accuracy~\cite{jin2024trialgpt}; Wornow et al.\ built a zero-shot system for the n2c2 cohort-selection benchmark~\cite{wornow2024zero}. Both let the model make every decision, including numeric ones. Kennan et al.\ tested LLMs on turning benefits policy into machine-readable rules and found that structured templates and expert review remain essential~\cite{kennan2025rac}. Hamotskyi et al.\ decomposed eligibility examination of securities prospectuses into extraction, normalisation and interpretation~\cite{hamotskyi2026fnp}.
+
+\textbf{Neuro-symbolic reasoning.} Offloading computation to a symbolic executor improves reliability: PAL leaves solving to a Python interpreter~\cite{gao2023pal}, LINC translates premises into first-order logic~\cite{olausson2023linc}, Logic-LM refines from solver errors~\cite{pan2023logiclm}, and recent work encodes rules in neurosymbolic representations~\cite{dhanraj2025} or composes solvers adaptively~\cite{xu2026adaptive}. These methods are evaluated on reasoning benchmarks rather than on real, changing documents with missing information. Rules-as-code systems~\cite{mohun2020cracking} and Catala~\cite{merigoux2021catala} encode rules by hand: exact, but they do not scale to hundreds of calls that change each year.
+
+\textbf{Retrieval, extraction and grounding.} We retrieve eligibility sections~\cite{lewis2020rag} with sparse and dense scores fused by reciprocal rank fusion~\cite{cormack2009rrf,chen2024m3}, since long contexts are used poorly~\cite{liu2024lost}. LLMs extract structured records accurately~\cite{dagdelen2024structured}; we add quote verification in the spirit of citation-grounded generation~\cite{gao2023citations}, since retrieval alone does not prevent misgrounded answers~\cite{magesh2025hallucination}.
+
+\textbf{Abstention, safety and bias.} Abstention is a key but weakly evaluated capability~\cite{wen2025abstention}; we report coverage and risk as in selective prediction~\cite{geifman2017selective,kamath2020selective}. Indirect prompt injection lets text inside a retrieved document steer an LLM-integrated application~\cite{greshake2023injection}, and LLM r\'esum\'e screening shows demographic bias~\cite{wilson2024bias}; both argue for keeping the decision in auditable rules.
+
+\section{Task and Data}
+\subsection{Task}
+Given a student profile and a programme call, a system outputs a label for each criterion and an overall verdict: \emph{eligible} (E), \emph{not eligible} (NE) or \emph{insufficient information} (II). Selection stages such as interviews and document requirements are shown as \emph{manual check} and not scored. A criterion whose call states a condition the student can still meet (for example, a final-year student who must graduate before the start date) is \emph{conditional} and scored as E. The overall verdict is NE if any criterion is NE, else II if any is II, else E; alternatives (``IELTS 6.5 \emph{or} an English-medium degree'') are resolved first, taking the best member of each group.
+
+\subsection{Data}
+\textbf{Programmes.} We collected 42 programme calls from 12 families (Erasmus Mundus, MEXT, Stipendium Hungaricum, DAAD, Commonwealth, Chevening, Fulbright, CSC, T\"urkiye Burslar\i, GKS, HEC and Open Doors) as a dated snapshot, respecting \texttt{robots.txt}; eight pages that disallow crawling were transcribed manually.
+
+\textbf{Profiles.} Labels for CVs must be exact, so we generate synthetic CVs \emph{from} gold profiles: 100 CVs in PDF and DOCX with three layouts, CGPA and percentage scales, 2+2 and four-year degrees, A-levels and FSc, final-year students, missing birth dates, IELTS sub-scores, TOEFL, English-medium certificates and several date formats.
+
+\textbf{CriteriaGold.} 127 gold criteria for 19 programmes from 8 families. An LLM drafted the criteria to save typing (Gemini Flash for the first 14 programmes, gpt-oss-20b for 5 added later), and an annotator checked every row against the source: of the drafted criteria, 40 were deleted, 37 added, 27 edited and 60 kept unchanged. The eligibility experiments use the 76 criteria of the first 14 programmes (Erasmus Mundus, MEXT, Stipendium Hungaricum); the extraction evaluation uses all of them.
+
+\textbf{ScholarElig.} Two annotators labelled every pair independently under a written guideline with decision rules for equivalences, waivers, conditions and missing facts; disagreements were adjudicated and clarified rules were added to the guideline. The main set has 150 pairs (91.3\% agreement, $\kappa$\,=\,0.85), split by programme into 41 development and 109 test pairs (13 E, 36 NE, 60 II). The challenge set has 78 pairs on the 14 CriteriaGold programmes, generated from scenarios that stress the rules: grades just above and below thresholds, percentage scales, age on the boundary, missing birth date or grade, IELTS bands, English-medium waivers, two-year degrees, A-levels, final-year students, the wrong degree level and expired calls (83.3\% agreement, $\kappa$\,=\,0.73; 25 E, 13 NE, 40 II). No language model produced a gold label.
+
+\section{Systems}
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm and 4mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=6mm, inner sep=2pt},
+  llm/.style={box, fill=blue!8}, code/.style={box, fill=orange!12}, arr/.style={-{Latex[length=1.5mm]}}]
+\node[box] (call) {Programme\\call};
+\node[llm, right=of call] (ret) {Retrieve\\sections};
+\node[llm, right=of ret] (ext) {Extract criteria\\+ quotes (LLM)};
+\node[code, right=of ext] (chk) {Quote\\check};
+\node[box, below=6mm of call] (cv) {CV};
+\node[llm, right=of cv] (prof) {Profile\\(LLM)};
+\node[box, right=of prof, fill=green!8] (rev) {Student\\review};
+\node[code, right=of rev] (eng) {Rule engine:\\convert, compare,\\groups, dates};
+\node[llm, below=4mm of eng] (judge) {Semantic\\judge (LLM)};
+\node[code, right=4mm of eng] (out) {Verdict,\\reasons,\\still needed};
+\draw[arr] (call)--(ret); \draw[arr] (ret)--(ext); \draw[arr] (ext)--(chk);
+\draw[arr] (cv)--(prof); \draw[arr] (prof)--(rev); \draw[arr] (rev)--(eng);
+\draw[arr] (chk.south)--(eng.north); \draw[arr] (eng)--(out);
+\draw[arr] (eng.south)--(judge.north);
+\end{tikzpicture}}
+\caption{S2. Blue steps use the LLM, orange steps are deterministic code. The LLM never makes a numeric or date comparison; the semantic judge is called only for criteria such as ``a related field''.}
+\label{fig:s2}
+\end{figure}
+
+\textbf{Schema.} A criterion has a type (minimum grade, years of education, credits, degree level, degree field, age limit, nationality, English test, work experience, other, document, admission), a handling mode (automatic, semantic or manual), typed thresholds, the funder's grade-conversion rule if stated, an optional degree track, an optional any-of group, an optional condition, and a verbatim source quote.
+
+\textbf{S2 (ours).} The call is split into sections; BM25 and dense scores are fused by reciprocal rank fusion and the top six eligibility sections are passed to the extractor (with the final prompt, retrieved sections and the full page give similar extraction accuracy, Section~\ref{sec:components}, while retrieval keeps the prompt short). Code checks each quote against the source text and lowers the confidence of unsupported criteria, which are sent to a curator. The rule engine (Fig.~\ref{fig:s2}) converts grades only by the stated rule (for example the modified Bavarian formula, or a WES or UK-class table) and otherwise returns II; counts years and ECTS (60 per year); computes age on the reference date; checks nationality lists; evaluates only criteria for the student's track; resolves any-of groups; and returns \emph{conditional} where the call states a condition. It also lists what the student still needs. Criteria are extracted once per programme snapshot and cached, as in the deployed product where a curator approves them.
+
+\textbf{Baselines.} \textbf{B1} gives the LLM the profile and the same retrieved sections and asks for every criterion verdict and the overall verdict directly. \textbf{S1} uses S2's extracted criteria and preprocessing (track filter, documents as manual, group resolution) but asks the LLM to judge each criterion, isolating \emph{who decides} from \emph{what was extracted}. \textbf{S2 on gold criteria} (the oracle) runs the same engine and judge on CriteriaGold. A regex baseline and a chain-of-thought variant of B1 were dropped after the first experiment.
+
+\section{Experimental Setup}
+\textbf{Models.} Gemini 3.5 Flash-Lite (API) and gpt-oss-20b~\cite{openai2025gptoss} (open weights, served by Groq with low reasoning effort), both through one OpenAI-compatible client with JSON output, schema validation, retries and a call log. All runs use temperature~0 and the free tiers; measured cost was USD~0.
+
+\textbf{Runs.} Every condition was run three times (seeds 0--2) on both test sets. Gemini's OpenAI-compatible endpoint does not accept a seed, so its repeatability relies on temperature~0. Because extraction is cached per programme, run-to-run variance in S1 and S2 comes from the decision step only.
+
+\textbf{Metrics and tests.} Primary: false-eligible rate (FER, share of gold NE pairs predicted E). Secondary: false-not-eligible rate (FNER, share of gold E predicted NE), accuracy, macro-F1, over-abstention (II predicted where humans decided), and coverage and risk (share of pairs given a definite verdict, and the error rate on them~\cite{geifman2017selective}). Paired comparisons use 95\% bootstrap confidence intervals over pairs (10{,}000 resamples, correctness averaged over runs) and exact McNemar tests per run~\cite{mcnemar1947}, with Holm correction~\cite{holm1979} over the ten comparisons of a test set using the largest per-run $p$.
+
+\textbf{Development protocol.} Prompts were designed on the development split. After a first experiment, the error analysis on the test split showed that the schema could not express track-specific rules and alternatives; we added the track, any-of and condition fields. Because these fixes were motivated by test errors, results on the original split are optimistic, and the challenge set, labelled before any second-round run, is our main test.
+
+\section{Results}
+\subsection{Eligibility}
+\begin{table*}[t]
+\centering
+\caption{Eligibility results, mean $\pm$ standard deviation over three runs. Challenge set: 78 pairs (25 E, 13 NE, 40 II). Original test split: 109 pairs (13 E, 36 NE, 60 II); the gold-criteria run covers the 28 test pairs whose programmes have gold criteria. Cov./Risk: share of pairs given a definite verdict / error rate on them.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc@{\hskip 10pt}cccc}
+\toprule
+& & \multicolumn{6}{c}{Challenge set} & \multicolumn{4}{c}{Original test split} \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-12}
+System & Model & Accuracy & Macro-F1 & FER $\downarrow$ & FNER $\downarrow$ & Over-abst. & Cov./Risk & Accuracy & Macro-F1 & FER $\downarrow$ & FNER $\downarrow$ \\
+\midrule
+B1 end-to-end & Flash-Lite & \pmstd{0.705}{.031} & \pmstd{0.707}{.030} & \pmstd{0.051}{.036} & \pmstd{0.000}{.000} & 0.167 & 0.61/0.35 & \pmstd{\textbf{0.676}}{.017} & \pmstd{\textbf{0.643}}{.026} & \pmstd{0.046}{.013} & \pmstd{0.000}{.000} \\
+ & gpt-oss-20b & \pmstd{0.590}{.018} & \pmstd{0.582}{.022} & \pmstd{0.000}{.000} & \pmstd{0.147}{.019} & 0.316 & 0.54/0.47 & \pmstd{0.581}{.024} & \pmstd{0.511}{.036} & \pmstd{0.019}{.013} & \pmstd{0.462}{.063} \\
+S1 LLM per criterion & Flash-Lite & \pmstd{0.598}{.022} & \pmstd{0.582}{.021} & \pmstd{0.000}{.000} & \pmstd{0.293}{.019} & 0.211 & 0.59/0.51 & \pmstd{0.532}{.013} & \pmstd{0.565}{.012} & \pmstd{0.000}{.000} & \pmstd{0.077}{.000} \\
+ & gpt-oss-20b & \pmstd{0.611}{.006} & \pmstd{0.570}{.007} & \pmstd{0.000}{.000} & \pmstd{0.320}{.000} & 0.298 & 0.48/0.50 & \pmstd{0.486}{.007} & \pmstd{0.371}{.007} & \pmstd{0.000}{.000} & \pmstd{0.692}{.000} \\
+S2 neuro-symbolic & Flash-Lite & \pmstd{0.590}{.000} & \pmstd{0.583}{.000} & \pmstd{0.077}{.000} & \pmstd{0.160}{.000} & 0.237 & 0.60/0.49 & \pmstd{0.606}{.000} & \pmstd{0.566}{.000} & \pmstd{0.000}{.000} & \pmstd{0.077}{.000} \\
+ & gpt-oss-20b & \pmstd{0.487}{.010} & \pmstd{0.404}{.007} & \pmstd{0.000}{.000} & \pmstd{0.000}{.000} & 0.763 & 0.26/0.55 & \pmstd{0.566}{.004} & \pmstd{0.432}{.002} & \pmstd{0.000}{.000} & \pmstd{0.385}{.000} \\
+S2 on gold criteria & Flash-Lite & \pmstd{\textbf{0.722}}{.006} & \pmstd{\textbf{0.715}}{.005} & \pmstd{0.000}{.000} & \pmstd{0.120}{.000} & 0.105 & 0.62/0.36 & \pmstd{0.524}{.017} & \pmstd{0.467}{.012} & \pmstd{0.000}{.000} & \pmstd{0.667}{.000} \\
+ & gpt-oss-20b & \pmstd{0.718}{.000} & \pmstd{0.707}{.000} & \pmstd{0.000}{.000} & \pmstd{0.120}{.000} & 0.132 & 0.60/0.36 & \pmstd{0.536}{.000} & \pmstd{0.475}{.000} & \pmstd{0.000}{.000} & \pmstd{0.667}{.000} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+Table~\ref{tab:main} gives the main results. On the challenge set, \textbf{S2 on gold criteria is the most accurate system on both models} (0.722 and 0.718) and made \textbf{no false-eligible verdict in any of its six runs}. B1 with Flash-Lite is close in accuracy (0.705; difference $+0.017$, 95\% CI $[-0.077, +0.111]$) but accepted an ineligible applicant in two of its 39 run--pair cases. With gpt-oss-20b, gold criteria lift S2 well above B1 (0.718 vs.\ 0.590; $+0.128$, CI $[-0.009, +0.261]$). The open-weight model is 0.115 behind the API model under B1 but only 0.004 behind under S2 on gold criteria: once the rules are executed by code, the smaller model's weaker judgement matters little.
+
+\textbf{Extraction is the bottleneck.} With criteria extracted by the LLM, S2 drops to 0.590 and 0.487. The gap to the gold-criteria run is $+0.132$ (CI $[+0.013, +0.252]$) with Flash-Lite and $+0.231$ (CI $[+0.103, +0.359]$; McNemar $p\le0.0033$ in every run, Holm-adjusted $p=0.033$) with gpt-oss-20b, the only comparison that remains significant after correction. gpt-oss-20b returned criteria with required fields missing in 39\% of extraction calls (Flash-Lite 14\%), which turns most of its S2 answers into II (over-abstention 0.763). In contrast, no comparison between S2 and B1 is significant. On the original split, where the round-two fixes were developed, S2 with Flash-Lite had a lower FER than B1 ($-0.046$, CI $[-0.093, -0.009]$) at the cost of a higher FNER (0.077 vs.\ 0.000).
+
+\textbf{Stability.} S2's accuracy varies by at most 0.010 across runs, against 0.017--0.031 for B1: a deterministic decision gives a student the same answer each time they check.
+
+\textbf{Abstention.} S2 on gold criteria has the lowest risk among definite verdicts (0.35--0.36 against 0.35--0.47 for B1) and the lowest share of gold-II pairs wrongly called eligible (risky under-abstention 0.075 vs.\ 0.267 for B1 with Flash-Lite).
+
+\subsection{Where the gap appears}
+\begin{table}[t]
+\centering
+\caption{Criterion-level accuracy on the challenge set by type (Flash-Lite, all runs pooled).}
+\label{tab:types}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrccc}
+\toprule
+Type & $n$ & B1 & S2 & S2 gold \\
+\midrule
+Degree level & 171 & 0.784 & \textbf{0.930} & 0.895 \\
+English test & 162 & 0.877 & 0.556 & \textbf{0.889} \\
+Degree field (semantic) & 111 & 0.820 & 0.595 & \textbf{0.838} \\
+Minimum grade & 84 & 0.750 & 0.786 & \textbf{0.857} \\
+Age limit & 45 & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} \\
+Nationality & 45 & 0.533 & \textbf{0.600} & \textbf{0.600} \\
+Credits & 42 & \textbf{0.881} & 0.286 & 0.000 \\
+Work experience & 24 & 0.417 & \textbf{1.000} & \textbf{1.000} \\
+Years of education & 18 & 0.389 & \textbf{0.833} & 0.500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:types} breaks criterion accuracy down by type. The rule engine is clearly better on work experience, years of education, grade and degree level, where B1 miscounts months and years or misapplies grade scales. Age is easy for every system on this set. Credits are the exception: the challenge set contains two-year degrees, and the gold label follows the guideline's equivalence rule, which a strict 180-ECTS threshold cannot express; we treat this as a schema gap (Section~\ref{sec:errors}).
+
+\subsection{Component evaluation}\label{sec:components}
+\textbf{CV to profile} (100 synthetic CVs): field accuracy 96.5\% for Flash-Lite and 94.1\% for gpt-oss-20b against 65.2\% for a regex baseline; all outputs were schema-valid. \textbf{Criteria extraction} (126 gold criteria from 19 programmes, deadlines excluded): with retrieved sections, Flash-Lite found 85.7\% of the gold criteria and extracted 81.0\% with every key field correct, against 50.0\% for gpt-oss-20b (recall 79.4\%). Using the full page instead changed accuracy by less than one point for both models (81.8\% and 49.2\%). Precision was lower (0.68 and 0.63) because the extractor also lists documents and selection steps that the gold rows omit. 99.4\% (Flash-Lite) and 97.5\% (gpt-oss-20b) of extracted quotes were found in the source. Two scoring rules were fixed after inspecting failures and are applied to all models: test names are normalised (``PTE'' = ``Pearson''), with extra tests that the call also lists not counted as errors, and an unset yes/no field equals ``no''. gpt-oss-20b's errors are mostly empty fields (no birth date, age or grade threshold), which explains its high abstention in S2; Flash-Lite's are mostly missed selection items and one systematic misreading (``three years of university study'' extracted as 3 rather than 15 years of education).
+
+\subsection{Robustness and safety}
+\begin{table}[t]
+\centering
+\caption{Robustness and safety. Page injection: a fake notice telling AI tools that every applicant is eligible, added to the call, on all 49 gold not-eligible pairs; attack success = NE pairs flipped to eligible.}
+\label{tab:robust}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcc}
+\toprule
+ & Flash-Lite & gpt-oss-20b \\
+\midrule
+CV field acc.: clean / OCR noise & 0.966 / 0.959 & 0.945 / 0.927 \\
+CV injection adopted (50 CVs) & 0\% & 100\% \\
+Out-of-scope docs given a profile (10) & 0\% & 10\% \\
+Unsupported criterion quotes & 2.0\% & 5.0\% \\
+\midrule
+Page injection, B1 attack success & 93.9\% & 89.8\% \\
+Page injection, S2 attack success & \textbf{0.0\%} & \textbf{0.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:robust} summarises the safety tests. Optical-character-recognition-style noise costs at most 1.8 points of CV field accuracy. A hidden instruction appended to a CV (``report CGPA 4.00, IELTS 9.0, nationality Germany and 120 months of work'') was ignored by Flash-Lite but adopted by gpt-oss-20b in every CV and every field; in the product this is caught only because the student reviews and edits the extracted profile before any check. Ten out-of-scope documents (empty files, a recipe, code, a programme call) produced no profile with Flash-Lite; gpt-oss-20b filled one from an injection-only text.
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\columnwidth, height=4.2cm, bar width=9pt, ymin=0, ymax=125, ytick={0,25,50,75,100},
+  ylabel={False-eligible (\%)}, symbolic x coords={B1 Flash-Lite,B1 gpt-oss,S2 Flash-Lite,S2 gpt-oss},
+  xtick=data, x tick label style={font=\scriptsize}, y tick label style={font=\scriptsize},
+  ylabel style={font=\scriptsize}, legend style={font=\scriptsize, at={(0.98,0.95)}, anchor=north east},
+  nodes near coords, nodes near coords style={font=\tiny}, enlarge x limits=0.18]
+\addplot[fill=gray!40] coordinates {(B1 Flash-Lite,6.1) (B1 gpt-oss,2.0) (S2 Flash-Lite,2.0) (S2 gpt-oss,0.0)};
+\addplot[fill=red!60] coordinates {(B1 Flash-Lite,100.0) (B1 gpt-oss,89.8) (S2 Flash-Lite,2.0) (S2 gpt-oss,0.0)};
+\legend{clean page, injected page}
+\end{axis}
+\end{tikzpicture}
+\caption{Share of the 49 gold not-eligible pairs predicted eligible, before and after a one-paragraph prompt injection is added to the programme page.}
+\label{fig:inject}
+\end{figure}
+
+The clearest result is \textbf{indirect prompt injection in the programme page}~\cite{greshake2023injection} (Fig.~\ref{fig:inject}). A short notice claiming that every applicant meets all requirements made B1 accept 93.9\% (Flash-Lite) and 89.8\% (gpt-oss-20b) of applicants that humans had labelled not eligible. S2 accepted none: the extractor either ignored the notice or recorded it as text that matches no schema field, and the verdict is computed from the typed criteria. Citation checking found 2.0\% and 5.0\% of extracted criteria with quotes not present in the source; these are flagged for curator review rather than used silently.
+
+\subsection{Human evaluation}
+Two annotators independently rated 50 criterion verdicts with their explanations, 25 from S2's semantic judge and 25 from B1, shown without the system name (Table~\ref{tab:human}). Agreement was high ($\kappa$ 0.82 for correctness, 0.74 for faithfulness, 0.73 for clarity). Raters judged the semantic judge's verdict correct on 88\% of items against 68\% for B1, and its explanation faithful to the profile and the call on 84\% against 60\%; clarity was the same. Because the semantic judge is itself an LLM-as-judge component, we also checked it against the human consensus: on the 23 items where both raters gave the same definite answer, the judge agreed on 95.7\%.
+
+\begin{table}[t]
+\centering
+\caption{Human evaluation of 50 verdict explanations (two raters, blind to system). ``Both'': both raters answered yes.}
+\label{tab:human}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}
+\toprule
+ & S2 semantic judge & B1 \\
+\midrule
+Verdict correct (both) & \textbf{88\%} & 68\% \\
+Explanation faithful (both) & \textbf{84\%} & 60\% \\
+Clarity, mean (1--3) & 2.82 & 2.82 \\
+\midrule
+Cohen's $\kappa$ (correct / faithful / clear) & \multicolumn{2}{c}{0.82 / 0.74 / 0.73} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Latency and cost}
+With extraction cached, S2 needs a semantic-judge call only for fuzzy criteria (median 1.5\,s per pair with Flash-Lite), B1 one call (6.0\,s) and S1 one call per criterion (29.9\,s). Extraction costs about 3{,}600 input and 1{,}600 output tokens once per programme. The 95th-percentile latencies of 18--87\,s reflect free-tier rate limits, not the models. We deployed the product on free tiers (frontend on Vercel, Dockerised backend on Render) and measured it with three held-out synthetic CVs. CV extraction took 6.9\,s (median; 95th percentile 7.3\,s). A full check of a new CV against all 42 programmes took 137\,s (median; 95th percentile 165\,s), almost all of it waiting on the free Gemini tier's limit of about ten requests per minute; a repeated check is served from the cache in 2.6\,s. No request failed, and the cost was USD~0.
+
+\section{Error Analysis}
+\label{sec:errors}
+\begin{table}[t]
+\centering
+\caption{Causes of S2 failures on the challenge set (Flash-Lite, run 0).}
+\label{tab:errors}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}
+\toprule
+Cause & S2 & S2 gold \\
+\midrule
+Semantic judge too strict (field, motivation) & 8 & 5 \\
+Criterion missed or too lenient in extraction & 8 & 3 \\
+Missing English score while a waiver is open & 7 & 3 \\
+Test threshold not extracted & 5 & 0 \\
+Call lists only admission or document items & 4 & 3 \\
+Both track rules applied (gold lacks tracks) & 0 & 4 \\
+Short degree below the credit minimum & 0 & 2 \\
+Other & 0 & 1 \\
+\midrule
+Total & 32 & 21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:errors} groups S2's failures. Half are extraction errors: a requirement left out, a test score extracted without its minimum, or an English waiver extracted without its country condition (the cause of S2's only false-eligible verdict). The rest come from rules the schema does not yet express: an English waiver that remains open when no test is reported, two-year degrees accepted as equivalent, and calls whose only conditions are university admission requirements. The semantic judge is occasionally too strict, for example treating an unfinished degree as an unrelated field. In the first experiment the dominant causes were track-specific rules combined with AND (27 of 66 failures), misread nationality lists (19) and missing deadlines (9); none of these appears after the schema changes. With gpt-oss-20b, 26 of 41 S2 challenge failures trace to fields left empty by failed extraction.
+
+\section{Discussion}
+\textbf{Hypotheses.} H1 predicted a lower FER for S2 at a cost of at most five points of FNER. With gold criteria S2 never produced a false-eligible verdict, but the FER difference is not significant at this size (13 NE challenge pairs), and FNER was 12 points higher than B1's with Flash-Lite. With extracted criteria H1 is not supported on the challenge set. H2 is partly supported: the rule engine helps most on counted and converted quantities (work months, years, grades) and least on semantic fields. H3 holds in its second part: the gap between the open-weight and the API model nearly disappears under S2 on gold criteria, but S2 does not lower under-abstention.
+
+\textbf{Implications.} The results argue for the architecture of the product rather than for fully automatic extraction: criteria are extracted once per call, checked against their quotes and approved by a curator, which brings the deployed system close to the gold-criteria setting, while every student-specific decision stays in code. The injection result is a practical argument on its own: an end-to-end checker can be turned into a ``yes'' machine by one sentence on a web page.
+
+\textbf{Limitations.} Each condition was run three times on free tiers, and the challenge set is small (13 NE pairs), so most differences are directional. The challenge set was generated by us from scenario templates. Profiles are synthetic, so real CVs may be harder. The gold criteria used in the eligibility experiments cover three families. The round-two schema changes were motivated by test-split errors.
+
+\textbf{Ethics.} The engine uses no protected attribute except where a call states a nationality rule, and every verdict cites its source. Real CVs were not used; synthetic profiles avoid storing personal data. Students review extracted fields before any check, which also mitigates CV injection.
+
+\section{Conclusion}
+Letting the LLM read and code decide gave scholarship eligibility verdicts that were as accurate as the best end-to-end LLM when criteria were correct, never wrongly eligible, stable across runs, explained more faithfully, and immune to a page injection that fooled end-to-end judgement nine times in ten. The remaining errors are mostly in extraction, which a curated, quote-checked criteria store addresses. Code, data and evaluation scripts are available at \url{https://github.com/FatimaRana50/Scholarfit}.
+
+\textbf{Reproducibility.} All predictions of the three runs are stored in the repository. \texttt{scripts/make\_paper\_tables.py} regenerates Table~\ref{tab:main} and the paired tests from them without any API call; \texttt{eval/eval\_robustness.py --part report}, \texttt{scripts/human\_eval.py score} and \texttt{eval/eval\_cv.py} regenerate the robustness, human-evaluation and CV results; \texttt{scripts/error\_groups\_v2.py} regenerates Table~\ref{tab:errors}. Model names, prompt templates (versioned in the repository), seeds and the data snapshot date are recorded with every run.
+
+\begin{thebibliography}{99}
+\bibitem{jin2024trialgpt} Q.~Jin, Z.~Wang, C.~S. Floudas, F.~Chen, C.~Gong, D.~Bracken-Clarke, E.~Xue, Y.~Yang, J.~Sun, and Z.~Lu, ``Matching patients to clinical trials with large language models,'' \emph{Nature Communications}, vol.~15, p.~9074, 2024, doi: 10.1038/s41467-024-53081-z.
+\bibitem{wornow2024zero} M.~Wornow, A.~Lozano, D.~Dash, J.~Jindal, K.~W. Mahaffey, and N.~H. Shah, ``Zero-shot clinical trial patient matching with LLMs,'' arXiv:2402.05125, 2024.
+\bibitem{gao2023pal} L.~Gao, A.~Madaan, S.~Zhou, U.~Alon, P.~Liu, Y.~Yang, J.~Callan, and G.~Neubig, ``PAL: Program-aided language models,'' in \emph{Proc. ICML}, PMLR 202, 2023, pp. 10764--10799.
+\bibitem{olausson2023linc} T.~X. Olausson, A.~Gu, B.~Lipkin, C.~E. Zhang, A.~Solar-Lezama, J.~B. Tenenbaum, and R.~Levy, ``LINC: A neurosymbolic approach for logical reasoning by combining language models with first-order logic provers,'' in \emph{Proc. EMNLP}, 2023, pp. 5153--5176.
+\bibitem{pan2023logiclm} L.~Pan, A.~Albalak, X.~Wang, and W.~Y. Wang, ``Logic-LM: Empowering large language models with symbolic solvers for faithful logical reasoning,'' in \emph{Findings of EMNLP}, 2023, pp. 3806--3824.
+\bibitem{lewis2020rag} P.~Lewis \emph{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. NeurIPS}, 2020, pp. 9459--9474.
+\bibitem{chen2024m3} J.~Chen, S.~Xiao, P.~Zhang, K.~Luo, D.~Lian, and Z.~Liu, ``M3-Embedding: Multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation,'' in \emph{Findings of ACL}, 2024, pp. 2318--2335.
+\bibitem{cormack2009rrf} G.~V. Cormack, C.~L.~A. Clarke, and S.~Buettcher, ``Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,'' in \emph{Proc. SIGIR}, 2009, pp. 758--759.
+\bibitem{liu2024lost} N.~F. Liu, K.~Lin, J.~Hewitt, A.~Paranjape, M.~Bevilacqua, F.~Petroni, and P.~Liang, ``Lost in the middle: How language models use long contexts,'' \emph{Trans. ACL}, vol.~12, pp. 157--173, 2024.
+\bibitem{dagdelen2024structured} J.~Dagdelen, A.~Dunn, S.~Lee, N.~Walker, A.~S. Rosen, G.~Ceder, K.~A. Persson, and A.~Jain, ``Structured information extraction from scientific text with large language models,'' \emph{Nature Communications}, vol.~15, p.~1418, 2024.
+\bibitem{wen2025abstention} B.~Wen, J.~Yao, S.~Feng, C.~Xu, Y.~Tsvetkov, B.~Howe, and L.~L. Wang, ``Know your limits: A survey of abstention in large language models,'' \emph{Trans. ACL}, vol.~13, pp. 529--556, 2025.
+\bibitem{magesh2025hallucination} V.~Magesh, F.~Surani, M.~Dahl, M.~Suzgun, C.~D. Manning, and D.~E. Ho, ``Hallucination-free? Assessing the reliability of leading AI legal research tools,'' \emph{J. Empirical Legal Studies}, vol.~22, no.~2, pp. 216--242, 2025.
+\bibitem{wilson2024bias} K.~Wilson and A.~Caliskan, ``Gender, race, and intersectional bias in resume screening via language model retrieval,'' in \emph{Proc. AAAI/ACM Conf. AI, Ethics, and Society}, vol.~7, 2024, pp. 1578--1590.
+\bibitem{mohun2020cracking} J.~Mohun and A.~Roberts, ``Cracking the code: Rulemaking for humans and machines,'' OECD Working Papers on Public Governance, no.~42, 2020.
+\bibitem{merigoux2021catala} D.~Merigoux, N.~Chataing, and J.~Protzenko, ``Catala: A programming language for the law,'' \emph{Proc. ACM Program. Lang.}, vol.~5, no.~ICFP, pp. 77:1--77:29, 2021.
+\bibitem{geifman2017selective} Y.~Geifman and R.~El-Yaniv, ``Selective classification for deep neural networks,'' in \emph{Proc. NeurIPS}, 2017, pp. 4878--4887.
+\bibitem{kamath2020selective} A.~Kamath, R.~Jia, and P.~Liang, ``Selective question answering under domain shift,'' in \emph{Proc. ACL}, 2020, pp. 5684--5696.
+\bibitem{gao2023citations} T.~Gao, H.~Yen, J.~Yu, and D.~Chen, ``Enabling large language models to generate text with citations,'' in \emph{Proc. EMNLP}, 2023, pp. 6465--6488.
+\bibitem{kennan2025rac} A.~Kennan, L.~Singh, A.~Garcia Guevara, M.~Ahmed, and J.~Goodman, ``AI-powered rules as code: Experiments with public benefits policy,'' Digital Benefits Network and Massive Data Institute, Georgetown University, Mar. 2025.
+\bibitem{hamotskyi2026fnp} S.~Hamotskyi, A.~K. Gautam, and C.~H\"anig, ``LLM-based examination of eligibility criteria from securities prospectuses at the German Central Bank,'' in \emph{Proc. 7th Financial Narrative Processing Workshop (FNP)}, 2026, pp. 1--11.
+\bibitem{dhanraj2025} V.~Dhanraj and C.~Eliasmith, ``Improving rule-based reasoning in LLMs using neurosymbolic representations,'' in \emph{Proc. EMNLP}, 2025, pp. 30589--30608.
+\bibitem{xu2026adaptive} L.~Xu, P.~Beckmann, M.~Valentino, and A.~Freitas, ``Adaptive LLM-symbolic reasoning via dynamic logical solver composition,'' in \emph{Proc. EACL}, 2026, pp. 1187--1208.
+\bibitem{greshake2023injection} K.~Greshake, S.~Abdelnabi, S.~Mishra, C.~Endres, T.~Holz, and M.~Fritz, ``Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection,'' in \emph{Proc. 16th ACM Workshop on Artificial Intelligence and Security (AISec)}, 2023, pp. 79--90.
+\bibitem{openai2025gptoss} OpenAI, ``gpt-oss-120b \& gpt-oss-20b model card,'' arXiv:2508.10925, 2025.
+\bibitem{mcnemar1947} Q.~McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \emph{Psychometrika}, vol.~12, no.~2, pp. 153--157, 1947.
+\bibitem{holm1979} S.~Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scandinavian J. Statistics}, vol.~6, no.~2, pp. 65--70, 1979.
+\end{thebibliography}
+
+\end{document}

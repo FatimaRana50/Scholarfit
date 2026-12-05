@@ -28,7 +28,7 @@ flowchart LR
   end
   DB[(SQLite<br/>programmes, criteria,<br/>checks, saved, tokens)]
   LLM{{Gemini Flash-Lite API<br/>gpt-oss-20b via Groq}}
-  LOG[(Call log / Langfuse)]
+  LOG[(Call log, JSON)]
   GCAL{{Google Calendar}}
 
   UI -- CV file --> API --> CVX --> UI
@@ -131,7 +131,26 @@ Double-bordered boxes `[[ ]]` use a language model. Round boxes `( )` are determ
 
 ## 7. Deployment
 
-- **Local:** `docker compose up --build` starts the backend on :8000 and the frontend on :3000.
-- **CI:** GitHub Actions runs the unit tests, the rule-engine tests and an offline 20-pair smoke test on every push and pull request.
-- **Public deployment:** _[fill in: frontend URL, backend URL, hosting provider, how the deploy step is triggered]_.
-- **Observability:** every model call is logged with model, prompt version (git commit), latency, tokens, cost and errors _[fill in: Langfuse project link, if used]_.
+| Part | Where | How it updates |
+|---|---|---|
+| Frontend (Next.js) | Vercel, https://scholarfit-teal.vercel.app | Vercel builds every push to `main` |
+| Backend (FastAPI, Docker) | Render web service, https://scholarfit-api-5ikz.onrender.com | Render rebuilds the Docker image on every push to `main` |
+| Catalogue | Built into the backend image from `data/catalogue/criteria.jsonl` (`scripts/catalogue_io.py import`) | Re-export after curator changes, then merge |
+| Models | Gemini Flash-Lite API (free tier) | `SCHOLARFIT_MODEL` environment variable |
+
+- **CI:** GitHub Actions (`.github/workflows/ci.yml`) runs the unit tests, the rule-engine tests and an offline 20-pair smoke test on every push and pull request. Only reviewed pull requests are merged into `main`, which is what both hosts deploy.
+- **Secrets:** API keys, `CURATOR_KEY` and Google OAuth credentials are environment variables on Render, never in git (`.env` is ignored; `.env.example` lists the names).
+- **Free-tier behaviour:**
+  - Render puts the backend to sleep after about 15 minutes idle, so the first request then takes about a minute.
+  - Render's disk is reset on each deploy, so check history and saved programmes start empty; the catalogue is rebuilt from the export.
+- **Measured on the live system** (`scripts/measure_latency.py`, 3 new synthetic CVs):
+
+| Step | Median | 95th percentile |
+|---|---|---|
+| CV extraction | 6.9 s | 7.3 s |
+| Full check against 42 programmes, new CV | 137 s | 165 s |
+| Repeat check, cached | 2.6 s (mean) | |
+
+  Failures: 0. Cost: USD 0. The full check is slow because the free Gemini tier allows about 10 requests a minute for the semantic-judge calls; a paid tier would remove the wait.
+- **Observability:** every model call is logged with model, prompt version, latency, tokens, cost and errors (`runs/llm_calls.jsonl` via `backend/scholarfit/llm/client.py`).
+- **Local:** `docker compose up --build` runs both parts (see the README).

@@ -1,98 +1,51 @@
 # Deploying ScholarFit (free tiers)
 
-- **Backend (FastAPI):** a Hugging Face Docker Space, public URL `https://<hf-user>-scholarfit-api.hf.space`.
-- **Frontend (Next.js):** Vercel, public URL `https://<project>.vercel.app`.
-- **Continuous deployment:**
-  - after the `ci` workflow passes on `main`, `.github/workflows/deploy.yml` pushes the backend to the Space
-  - Vercel rebuilds the frontend on every push to `main`.
-
-Total time: about an hour, most of it waiting for builds. Nothing here costs money.
-
-## Step 1. Export the catalogue (on the laptop that has `data/scholarfit.db`)
-
-The server needs the programmes and their extracted criteria. The database file is not in git, because it also holds checks and OAuth tokens. So export only the public catalogue:
-
-```powershell
-# only if data\scholarfit.db does not exist yet (uses the cache, few or no calls):
-python scripts/build_catalogue.py --model gemini-flash-lite
-python scripts/catalogue_io.py export        # -> data/catalogue/criteria.jsonl
-git add data/catalogue/criteria.jsonl
-```
-Commit it together with the files in Step 4.
-
-## Step 2. Create the Hugging Face Space (backend)
-
-1. Sign up at https://huggingface.co.
-2. Create a Space: **New → Space**.
-   - Name: `scholarfit-api`
-   - SDK: **Docker → Blank**
-   - Hardware: **CPU basic (free)**
-   - Visibility: **Public**
-3. In the Space, open **Settings → Variables and secrets** and add the following. You'll fill the Vercel URL in Step 5; for now use `http://localhost:3000`.
-
-| Kind | Name | Value |
+| Part | Host | Live URL |
 |---|---|---|
-| Secret | `GEMINI_API_KEY` | your Gemini key |
-| Secret | `CURATOR_KEY` | any long random string (curators type it to open the curator page) |
-| Secret | `GOOGLE_CLIENT_SECRET` | from Google Cloud (Step 6; optional) |
-| Variable | `GOOGLE_CLIENT_ID` | from Google Cloud (Step 6; optional) |
-| Variable | `SCHOLARFIT_MODEL` | `gemini-flash-lite` |
-| Variable | `CORS_ORIGINS` | the Vercel URL, e.g. `https://scholarfit.vercel.app` |
-| Variable | `FRONTEND_URL` | the same Vercel URL |
-| Variable | `GOOGLE_REDIRECT_URI` | `https://<hf-user>-scholarfit-api.hf.space/api/calendar/callback` |
+| Frontend (Next.js) | Vercel (Hobby) | https://scholarfit-teal.vercel.app |
+| Backend (FastAPI, Docker) | Render web service (Free) | https://scholarfit-api-5ikz.onrender.com/api/health |
 
-4. Create a token for GitHub: your profile → **Settings → Access Tokens → Create new token**, type **Write**. Copy it.
+**Continuous deployment.** Both hosts are connected to the GitHub repository and rebuild on every push to `main`. Work reaches `main` only through pull requests, after the `ci` workflow (tests and the offline smoke test) passes.
 
-## Step 3. Connect GitHub to the Space
+Hugging Face Docker Spaces were planned first, but they are no longer free, so the backend moved to Render. The Docker image is the same: `deploy/hf-space/Dockerfile` builds the backend and its catalogue. The folder name is historical.
 
-In the GitHub repository, open **Settings → Secrets and variables → Actions**:
-- **Secrets** tab → New repository secret: `HF_TOKEN` = the token from Step 2.4
-- **Variables** tab → New repository variable: `HF_SPACE` = `<hf-user>/scholarfit-api`
+## How it was set up
 
-## Step 4. Commit the deployment files and deploy
+1. **Export the catalogue** on the laptop with `data/scholarfit.db`:
+   1. Approve pending criteria on the curator page.
+   2. Run `python scripts/catalogue_io.py export`.
+   3. Commit `data/catalogue/criteria.jsonl`.
+   
+   The image rebuilds the database from this file with `scripts/catalogue_io.py import`, so no model calls are needed at build time.
+2. **Render:** New → Web Service → connect `FatimaRana50/Scholarfit` → runtime **Docker** → Dockerfile path _[as set in the Render service settings, e.g. `deploy/hf-space/Dockerfile`]_ → instance type **Free** → auto-deploy on `main`.
+3. **Render environment variables** (Settings → Environment). None of these are in git:
 
-On a branch, commit:
-- `deploy/`
-- `.github/workflows/deploy.yml`
-- `scripts/catalogue_io.py`
-- `scripts/measure_latency.py`
-- `data/catalogue/criteria.jsonl`
+| Name | Value |
+|---|---|
+| `GEMINI_API_KEY` | Gemini key (secret) |
+| `CURATOR_KEY` | long random string (secret) |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth client (secret) |
+| `GOOGLE_REDIRECT_URI` | `https://scholarfit-api-5ikz.onrender.com/api/calendar/callback` |
+| `SCHOLARFIT_MODEL` | `gemini-flash-lite` |
+| `CORS_ORIGINS`, `FRONTEND_URL` | `https://scholarfit-teal.vercel.app` |
 
-Then open a pull request and merge it. When `ci` passes on `main`, the `deploy` workflow runs. You can also start it by hand: **Actions → deploy → Run workflow**.
+4. **Vercel:** import the repository, root directory `frontend`, environment variable `NEXT_PUBLIC_API_URL=https://scholarfit-api-5ikz.onrender.com`.
+5. **Google Calendar:** in Google Cloud Console, the OAuth client's authorised redirect URI must be exactly the `GOOGLE_REDIRECT_URI` above (spelled `calendar`). While the app is in testing mode, add evaluators' Google accounts as test users.
 
-The Space then builds, which takes about 5 minutes; watch **Logs** in the Space. Check that it's live:
-```
-https://<hf-user>-scholarfit-api.hf.space/api/health
-```
-It should return `{"ok": true, "model": "gemini-flash-lite", "programmes": 42, ...}`.
+## Measured on the live system
 
-## Step 5. Deploy the frontend on Vercel
+`python scripts/measure_latency.py --api https://scholarfit-api-5ikz.onrender.com --n 3` (results in `runs/deployed_latency/summary.json`):
 
-1. Sign in at https://vercel.com with GitHub. The repository owner, or someone with access to the repository, must authorise Vercel for `FatimaRana50/Scholarfit`.
-2. **Add New → Project →** import the repository.
-   - **Root Directory:** `frontend`
-   - **Framework:** Next.js, detected automatically
-   - **Environment variable:** `NEXT_PUBLIC_API_URL` = `https://<hf-user>-scholarfit-api.hf.space`
-3. **Deploy.** Copy the URL it gives you, e.g. `https://scholarfit.vercel.app`.
-4. Go back to the Space. Set `CORS_ORIGINS` and `FRONTEND_URL` to that URL, then **Settings → Restart this Space**.
-5. Open the Vercel URL, upload a synthetic CV and run a check.
+| Step | Median | 95th percentile |
+|---|---|---|
+| CV extraction | 6.9 s | 7.3 s |
+| Full check against 42 programmes, new CV | 137 s | 165 s |
+| Repeat check (cached) | 2.6 s mean | |
 
-## Step 6. Google Calendar (optional, about 10 minutes)
+Failures: 0 of 3. Cost: USD 0. The full check is slow because the free Gemini tier allows about 10 requests a minute.
 
-1. In Google Cloud Console, open the existing OAuth client (Web application). Under **Authorised redirect URIs**, add `https://<hf-user>-scholarfit-api.hf.space/api/calendar/callback`.
-2. While the app is in testing mode, add the instructor's and teammates' Google accounts under **OAuth consent screen → Test users**.
-3. Without this, the `.ics` download still works.
+## Free-tier notes
 
-## Step 7. Measure the deployed system (for the paper and rubric D7)
-
-```powershell
-python scripts/measure_latency.py --api https://<hf-user>-scholarfit-api.hf.space --n 10
-```
-This writes `runs/deployed_latency/summary.json`, with p50 and p95 for CV extraction and the full check, the time for a cached check, and the failure rate.
-
-## Notes
-
-- **The free Space sleeps** after about 48 hours without visits. Open `/api/health` a few minutes before the demo to wake it.
-- **The Space's SQLite database resets** whenever the Space restarts. The catalogue is rebuilt from `data/catalogue/criteria.jsonl` each time; saved programmes and check history start empty.
-- **Changing approved criteria:** after curator changes on a laptop, run `catalogue_io.py export` again and push.
-- **Local Docker is unchanged:** `docker compose up --build`.
+- **The Render backend sleeps after about 15 minutes idle,** and the first request then takes about a minute. Open `/api/health` a few minutes before a demo.
+- **Render's disk is reset on every deploy and restart.** Check history and saved programmes start empty; the catalogue is rebuilt from the export.
+- **Logs:** every model call prints one `llm_call {...}` JSON line to Render's log viewer, with the model, prompt version, code version, latency, tokens, cost and errors.
